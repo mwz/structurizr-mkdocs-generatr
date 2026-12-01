@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-labelledby="title desc">
+  <title id="title">Parcel states</title>
+  <desc id="desc">Carrier registration creates an expected parcel. The first deposit makes it ready for collection. Replaying a deposit keeps it ready. Opening the door with a valid code marks it collected.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8z" fill="#705669"/>
+    </marker>
+  </defs>
+  <rect width="760" height="210" rx="12" fill="#fff9ef"/>
+  <g fill="none" stroke="#705669" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M156 120h102"/>
+    <path d="M475 120h125"/>
+    <path d="M337 97v-22a12 12 0 0 1 12-12h43a12 12 0 0 1 12 12v22"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#322338" font-size="16">
+    <text x="371" y="46">Same deposit ID</text>
+    <text x="209" y="103">First deposit</text>
+    <text x="538" y="103">Door opens</text>
+    <rect x="22" y="98" width="134" height="46" rx="8" fill="#ede3f2" stroke="#806483"/>
+    <rect x="260" y="98" width="214" height="46" rx="8" fill="#ffd166" stroke="#8c651c"/>
+    <rect x="602" y="98" width="136" height="46" rx="8" fill="#a6dfbf" stroke="#497b61"/>
+    <g font-size="19" font-weight="bold">
+      <text x="89" y="128">Expected</text>
+      <text x="367" y="128">Ready for collection</text>
+      <text x="670" y="128">Collected</text>
+    </g>
+    <text x="89" y="175">Carrier registered</text>
+    <text x="367" y="175">Collection text queued</text>
+    <text x="670" y="175">Code spent</text>
+  </g>
+</svg>

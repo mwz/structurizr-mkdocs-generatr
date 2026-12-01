@@ -12,8 +12,10 @@ It can be used to generate a standalone [MkDocs](https://www.mkdocs.org) site as
 well as a [TechDocs](https://backstage.io/docs/features/techdocs) site for
 Backstage.
 
-See the demo of a standalone MkDocs site
-[here](https://mwz.github.io/structurizr-mkdocs-generatr).
+The [parcel locker demo](https://mwz.github.io/structurizr-mkdocs-generatr/)
+follows a parcel from the moment a courier closes the locker door to the moment
+the recipient collects it. Explore the clickable diagrams or trace a missing
+collection code from the cabinet to the SMS provider.
 
 ## Features
 
@@ -179,7 +181,7 @@ views {
         "generatr.plantuml.layout" "elk"
     }
 
-    container internetBankingSystem "Containers" {
+    container collection "CollectionContainers" {
         include *
         properties {
             "generatr.plantuml.layout" "dot"
@@ -253,7 +255,7 @@ See the example [extra.css](example/css/extra.css) file which adds the following
 MkDocs customisations:
 
 - highlights the relationship arrows on mouse-over - see the
-  [website](https://mwz.github.io/structurizr-mkdocs-generatr/software-systems/internet-banking-system-container-views)
+  [Parcel Collection container view](https://mwz.github.io/structurizr-mkdocs-generatr/software-systems/parcel-collection-container-views/)
   for a demo
 - maximises the content space by hiding the right-hand on-page Table of Contents
   and widening the overall layout
