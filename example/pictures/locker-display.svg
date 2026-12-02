@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="268" viewBox="0 0 740 268" role="img" aria-labelledby="title desc">
+  <title id="title">Locker display after an offline deposit</title>
+  <desc id="desc">North Street locker shows Door closed, deposit D-1042, waiting for acknowledgement. The reference stays the same on retry. The status shows that the cabinet still needs a receipt.</desc>
+  <rect width="740" height="268" rx="12" fill="#fff9ef"/>
+  <g font-family="sans-serif">
+    <rect x="24" y="22" width="336" height="224" rx="16" fill="#322338"/>
+    <rect x="37" y="35" width="310" height="198" rx="8" fill="#fff"/>
+    <path d="M37 43q0-8 8-8h294q8 0 8 8v29H37z" fill="#5c2857"/>
+    <text x="57" y="60" fill="white" font-size="16">North Street locker</text>
+    <text x="57" y="115" fill="#322338" font-size="29" font-weight="bold">Door closed</text>
+    <text x="57" y="155" fill="#554652" font-size="19">Deposit D-1042</text>
+    <rect x="53" y="177" width="274" height="35" rx="6" fill="#ffe5a0"/>
+    <text x="66" y="200" fill="#5c3a09" font-size="17">Waiting for acknowledgement</text>
+    <g fill="none" stroke="#b13f23" stroke-width="2">
+      <path d="M205 149h159l22-46h17"/>
+      <path d="M327 194h76"/>
+    </g>
+    <g fill="#322338" font-size="19" font-weight="bold">
+      <text x="414" y="106">Deposit reference</text>
+      <text x="414" y="197">Cabinet status</text>
+    </g>
+    <g fill="#554652" font-size="16">
+      <text x="414" y="132">Use this ID to find the cloud receipt.</text>
+      <text x="414" y="223">The cabinet still needs a receipt.</text>
+    </g>
+  </g>
+</svg>

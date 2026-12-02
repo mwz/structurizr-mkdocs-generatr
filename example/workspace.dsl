@@ -1,349 +1,179 @@
-/*
- * This is a combined version of the following workspaces:
- *
- * - "Big Bank plc - System Landscape" (https://structurizr.com/share/28201/)
- * - "Big Bank plc - Internet Banking System" (https://structurizr.com/share/36141/)
-*/
-workspace "Big Bank plc" "This is an example workspace to illustrate the key features of Structurizr, via the DSL, based around a fictional online banking system." {
+workspace "Parcel locker network" "How a parcel reaches its recipient through a neighbourhood locker." {
     !docs workspace-docs
-    !adrs workspace-adrs
 
     model {
-        properties {
-            "structurizr.groupSeparator" "/"
-        }
+        courier = person "Courier" "Scans the parcel and closes the compartment door."
+        recipient = person "Recipient" "Uses a collection code to open the compartment."
 
-        customer = person "Personal Banking Customer" "A customer of the bank, with personal bank accounts." "Customer"
-
-        acquirer = softwaresystem "Acquirer" "Facilitates PIN transactions for merchants." "External System"
-
-        group "Big Bank plc" {
-            supportStaff = person "Customer Service Staff" "Customer service staff within the bank." "Bank Staff" {
+        group "Locker network" {
+            locker = softwareSystem "Locker Control" "Operates the cabinet and keeps a local record until the cloud acknowledges each deposit." {
                 properties {
-                    "Location" "Customer Services"
+                    "Owner" "Locker Operations"
                 }
             }
-            backoffice = person "Back Office Staff" "Administration and support staff within the bank." "Bank Staff" {
+            collection = softwareSystem "Parcel Collection" "Tracks each parcel from carrier registration to collection and issues its collection code." {
                 properties {
-                    "Location" "Internal Services"
+                    "Owner" "Collection Services"
                 }
-            }
-
-            mainframe = softwaresystem "Mainframe Banking System" "Stores all of the core banking information about customers, accounts, transactions, etc." "Existing System"
-            email = softwaresystem "E-mail System" "The internal Microsoft Exchange e-mail system." "Existing System"
-            atm = softwaresystem "ATM" "Allows customers to withdraw cash." "Existing System"
-
-            internetBankingSystem = softwaresystem "Internet Banking System" "Allows customers to view information about their bank accounts, and make payments." {
-                !docs internet-banking-system/docs
-                !adrs internet-banking-system/adr
-                properties {
-                    "Owner" "Customer Services"
-                    "Development Team" "Dev/Internet Services"
+                api = container "Collection API" "Accepts registrations and deposits, validates collection codes and records collections." "HTTP service" "Application" {
+                    registration = component "Carrier Registration" "Registers the parcel and its recipient before delivery."
+                    deposits = component "Deposit Recorder" "Records a deposit once. Returns the saved receipt when the cabinet repeats a deposit ID."
+                    redemption = component "Collection Handler" "Validates the single-use code and records collection after the door opens."
                 }
-                url https://en.wikipedia.org/wiki/Online_banking
-
-                singlePageApplication = container "Single-Page Application" "Provides all of the Internet banking functionality to customers via their web browser." "JavaScript and Angular" "Web Browser"
-                mobileApp = container "Mobile App" "Provides a limited subset of the Internet banking functionality to customers via their mobile device." "Xamarin" "Mobile App"
-                webApplication = container "Web Application" "Delivers the static content and the Internet banking single page application." "Java and Spring MVC"
-                apiApplication = container "API Application" "Provides Internet banking functionality via a JSON/HTTPS API." "Java and Spring MVC" {
-                    !adrs internet-banking-system/api-application/adr
-                    !docs internet-banking-system/api-application/docs
-                    signinController = component "Sign In Controller" "Allows users to sign in to the Internet Banking System." "Spring MVC Rest Controller"
-                    accountsSummaryController = component "Accounts Summary Controller" "Provides customers with a summary of their bank accounts." "Spring MVC Rest Controller"
-                    resetPasswordController = component "Reset Password Controller" "Allows users to reset their passwords with a single use URL." "Spring MVC Rest Controller"
-                    securityComponent = component "Security Component" "Provides functionality related to signing in, changing passwords, etc." "Spring Bean"
-                    mainframeBankingSystemFacade = component "Mainframe Banking System Facade" "A facade onto the mainframe banking system." "Spring Bean"
-                    emailComponent = component "E-mail Component" "Sends e-mails to users." "Spring Bean"
-                }
-                database = container "Database" "Stores user registration information, hashed authentication credentials, access logs, etc." "Oracle Database Schema" "Database"
+                store = container "Parcel Store" "Holds parcel states, deposit receipts and messages waiting for dispatch." "PostgreSQL" "Database"
+                worker = container "Notification Worker" "Dispatches queued collection codes and carrier updates. Records the outcome of each attempt." "Background process" "Application"
             }
         }
 
-        # relationships between people and software systems
-        customer -> internetBankingSystem "Views account balances, and makes payments using"
-        internetBankingSystem -> mainframe "Gets account information from, and makes payments using"
-        internetBankingSystem -> email "Sends e-mail using"
-        email -> customer "Sends e-mails to"
-        customer -> supportStaff "Asks questions to" "Telephone"
-        supportStaff -> mainframe "Uses"
-        customer -> atm "Withdraws cash using"
-        atm -> mainframe "Uses"
-        backoffice -> mainframe "Uses"
-
-        acquirer -> mainframe "Peforms clearing and settlement"
-
-        # relationships to/from containers
-        customer -> webApplication "Visits bigbank.com/ib using" "HTTPS"
-        customer -> singlePageApplication "Views account balances, and makes payments using"
-        customer -> mobileApp "Views account balances, and makes payments using"
-        webApplication -> singlePageApplication "Delivers to the customer's web browser"
-
-        # relationships to/from components
-        singlePageApplication -> signinController "Makes API calls to" "JSON/HTTPS"
-        singlePageApplication -> accountsSummaryController "Makes API calls to" "JSON/HTTPS"
-        singlePageApplication -> resetPasswordController "Makes API calls to" "JSON/HTTPS"
-        mobileApp -> signinController "Makes API calls to" "JSON/HTTPS"
-        mobileApp -> accountsSummaryController "Makes API calls to" "JSON/HTTPS"
-        mobileApp -> resetPasswordController "Makes API calls to" "JSON/HTTPS"
-        signinController -> securityComponent "Uses"
-        accountsSummaryController -> mainframeBankingSystemFacade "Uses"
-        resetPasswordController -> securityComponent "Uses"
-        resetPasswordController -> emailComponent "Uses"
-        securityComponent -> database "Reads from and writes to" "JDBC"
-        mainframeBankingSystemFacade -> mainframe "Makes API calls to" "XML/HTTPS"
-        emailComponent -> email "Sends e-mail using"
-
-        deploymentEnvironment "Development" {
-            deploymentNode "Developer Laptop" "" "Microsoft Windows 10 or Apple macOS" {
-                deploymentNode "Web Browser" "" "Chrome, Firefox, Safari, or Edge" {
-                    developerSinglePageApplicationInstance = containerInstance singlePageApplication
-                }
-                deploymentNode "Docker Container - Web Server" "" "Docker" {
-                    deploymentNode "Apache Tomcat" "" "Apache Tomcat 8.x" {
-                        developerWebApplicationInstance = containerInstance webApplication
-                        developerApiApplicationInstance = containerInstance apiApplication
-                    }
-                }
-                deploymentNode "Docker Container - Database Server" "" "Docker" {
-                    deploymentNode "Database Server" "" "Oracle 12c" {
-                        developerDatabaseInstance = containerInstance database
-                    }
-                }
-            }
-            deploymentNode "Big Bank plc" "" "Big Bank plc data center" "" {
-                deploymentNode "bigbank-dev001" "" "" "" {
-                    softwareSystemInstance mainframe
-                }
-            }
-
+        group "Delivery partners" {
+            carrier = softwareSystem "Carrier Tracking" "Registers expected parcels and shows delivery progress to the carrier." "Partner"
+            sms = softwareSystem "SMS Provider" "Accepts text messages for delivery and reports their delivery status." "Partner"
         }
 
-        deploymentEnvironment "Live" {
-            deploymentNode "Customer's mobile device" "" "Apple iOS or Android" {
-                liveMobileAppInstance = containerInstance mobileApp
-            }
-            deploymentNode "Customer's computer" "" "Microsoft Windows or Apple macOS" {
-                deploymentNode "Web Browser" "" "Chrome, Firefox, Safari, or Edge" {
-                    liveSinglePageApplicationInstance = containerInstance singlePageApplication
-                }
-            }
+        // System relationships also supply the descriptions and protocols on the Dependencies pages.
+        carrier -> collection "Registers expected parcels" "JSON/HTTPS"
+        locker -> collection "Reports deposits and collections, and validates codes" "JSON/HTTPS"
+        collection -> carrier "Publishes parcel status changes" "Webhook/HTTPS"
+        collection -> sms "Submits collection codes and checks delivery status" "JSON/HTTPS"
+        courier -> locker "Scans a parcel and closes the door"
+        recipient -> locker "Enters the collection code"
+        sms -> recipient "Delivers the collection code" "SMS"
 
-            deploymentNode "Big Bank plc" "" "Big Bank plc data center" {
-                deploymentNode "bigbank-web***" "" "Ubuntu 16.04 LTS" "" 4 {
-                    deploymentNode "Apache Tomcat" "" "Apache Tomcat 8.x" {
-                        liveWebApplicationInstance = containerInstance webApplication
-                    }
-                }
-                deploymentNode "bigbank-api***" "" "Ubuntu 16.04 LTS" "" 8 {
-                    deploymentNode "Apache Tomcat" "" "Apache Tomcat 8.x" {
-                        liveApiApplicationInstance = containerInstance apiApplication
-                    }
-                }
+        locker -> api "Reports deposits and collections, and validates codes" "JSON/HTTPS"
+        api -> store "Reads and updates parcel records" "SQL"
+        carrier -> registration "Submits the parcel reference and recipient details" "JSON/HTTPS"
+        locker -> deposits "Reports a deposit with a stable deposit ID" "JSON/HTTPS"
+        locker -> redemption "Validates the code and reports the door opening" "JSON/HTTPS"
+        registration -> store "Creates the expected parcel" "SQL"
+        deposits -> store "Saves the receipt, parcel state and outgoing messages together" "SQL"
+        redemption -> store "Redeems the code and records collection" "SQL"
+        worker -> store "Claims outgoing messages and saves dispatch results" "SQL"
+        worker -> sms "Submits the text and checks its delivery status" "JSON/HTTPS"
+        worker -> carrier "Sends parcel status updates" "Webhook/HTTPS"
 
-                deploymentNode "bigbank-db01" "" "Ubuntu 16.04 LTS" {
-                    primaryDatabaseServer = deploymentNode "Oracle - Primary" "" "Oracle 12c" {
-                        livePrimaryDatabaseInstance = containerInstance database
-                    }
-                }
-                deploymentNode "bigbank-db02" "" "Ubuntu 16.04 LTS" "Failover" {
-                    secondaryDatabaseServer = deploymentNode "Oracle - Secondary" "" "Oracle 12c" "Failover" {
-                        liveSecondaryDatabaseInstance = containerInstance database "Failover"
-                    }
-                }
-                deploymentNode "bigbank-prod001" "" "" "" {
-                    softwareSystemInstance mainframe
+        deploymentEnvironment "Production" {
+            deploymentNode "Locker site" {
+                deploymentNode "Cabinet controller" "Reads the scanner and door sensor, and saves deposits locally." "Embedded Linux and SQLite" {
+                    softwareSystemInstance locker
                 }
             }
-
-            primaryDatabaseServer -> secondaryDatabaseServer "Replicates data to"
+            deploymentNode "Collection cloud" {
+                deploymentNode "Application service" {
+                    containerInstance api
+                    containerInstance worker
+                }
+                deploymentNode "Managed database" {
+                    containerInstance store
+                }
+            }
         }
     }
 
     views {
         properties {
-            "c4plantuml.elementProperties" "true"
             "c4plantuml.tags" "true"
-            "generatr.style.colors.primary" "#485fc7"
-            "generatr.style.colors.secondary" "#ffffff"
-            "generatr.style.faviconPath" "site/favicon.ico"
-            "generatr.style.logoPath" "site/logo.png"
-
-            // Absolute URL's like "https://example.com/custom.css" are also supported
-            "generatr.style.customStylesheet" "site/custom.css"
-
-            "generatr.svglink.target" "_self"
-
-            // Full list of available "generatr.markdown.flexmark.extensions"
-            // "Abbreviation,Admonition,AnchorLink,Aside,Attributes,Autolink,Definition,Emoji,EnumeratedReference,Footnotes,GfmIssues,GfmStrikethroughSubscript,GfmTaskList,GfmUsers,GitLab,Ins,Macros,MediaTags,ResizableImage,Superscript,Tables,TableOfContents,SimulatedTableOfContents,Typographic,WikiLinks,XWikiMacro,YAMLFrontMatter,YouTubeLink"
-            // see https://github.com/vsch/flexmark-java/wiki/Extensions
-            // ATTENTION:
-            // * "generatr.markdown.flexmark.extensions" values must be separated by comma
-            // * it's not possible to use "GitLab" and "ResizableImage" extensions together
-            // default behaviour, if no generatr.markdown.flexmark.extensions property is specified, is to load the Tables extension only
-            "generatr.markdown.flexmark.extensions" "Abbreviation,Admonition,AnchorLink,Attributes,Autolink,Definition,Emoji,Footnotes,GfmTaskList,GitLab,MediaTags,Tables,TableOfContents,Typographic"
-
-            "generatr.site.exporter" "c4"
-            "generatr.site.externalTag" "External System"
-            "generatr.site.nestGroups" "false"
-            "generatr.site.cdn" "https://cdn.jsdelivr.net/npm"
         }
-
-        systemlandscape "SystemLandscape" {
+        systemLandscape "LockerNetwork" {
             include *
+            title "People and systems in the locker network"
             autoLayout tb
         }
-
-        systemlandscape "SystemLandscapeScripted" {
+        systemContext locker "LockerContext" {
             include *
-            autoLayout tb
-
+            title "Who uses a locker cabinet?"
+            autoLayout lr
+        }
+        image locker "LockerDisplay" {
+            image pictures/locker-display.svg
+            title "What the courier sees after a deposit"
+            description "The cabinet displays its local deposit reference while it waits for a receipt from Parcel Collection."
+        }
+        systemContext collection "CollectionContext" {
+            include *
+            title "Who exchanges data with Parcel Collection?"
             !script groovy {
-                // Example of a groovy script
-                element = view.getSoftwareSystem();
-                view.enableAutomaticLayout(com.structurizr.view.AutomaticLayout.RankDirection.LeftRight);
+                view.setDescription("Operated by " + view.getSoftwareSystem().getProperties().get("Owner"))
             }
+            autoLayout lr
         }
-
-        image atm {
-            image atm/atm-example.png
-            title "ATM System"
-            description "Image View to show how the ATM system works internally"
-        }
-
-        systemcontext internetBankingSystem "SystemContext" {
-            include *
-            animation {
-                internetBankingSystem
-                customer
-                mainframe
-                email
-            }
-            autoLayout tb
-            title "System Context of Internet Banking System"
-            description "Describes the overall context"
-        }
-
-        container internetBankingSystem "Containers" {
-            include *
+        container collection "CollectionContainers" {
+            include api store worker locker carrier sms
+            title "Inside Parcel Collection"
             properties {
                 "generatr.plantuml.layout" "elk"
             }
-            animation {
-                customer mainframe email
-                webApplication
-                singlePageApplication
-                mobileApp
-                apiApplication
-                database
-            }
             autoLayout tb
         }
-
-        component apiApplication "Components" {
-            include *
-            animation {
-                singlePageApplication mobileApp database email mainframe
-                signinController securityComponent
-                accountsSummaryController mainframeBankingSystemFacade
-                resetPasswordController emailComponent
-            }
+        component api "CollectionComponents" {
+            include registration deposits redemption locker carrier store
+            title "How the Collection API changes parcel state"
             autoLayout tb
         }
-
-        image database {
-            image internet-banking-system/database-erd-example.jpg
-            title "Entity Relationship Diagram"
-            description "Image View to show the ERD diagram for the database container"
+        image api "ParcelStates" {
+            image parcel-states.svg
+            title "Parcel states"
+            description "The first deposit makes a parcel ready for collection. A repeated deposit leaves it in the same state."
         }
 
-        image accountsSummaryController {
-            image internet-banking-system/uml-class-diagram.png
-            title "AccountsSummaryController Zoom-In"
-            description "This is a sample imageView for code of a component"
+        dynamic collection "DepositAndNotify" {
+            title "From a closed door to a collection code"
+            locker -> api "Report the deposit"
+            api -> store "Save receipt, code and outgoing messages"
+            api -> locker "Acknowledge the deposit"
+            worker -> store "Claim the collection text"
+            worker -> sms "Submit the code for delivery"
+            worker -> store "Save the provider reference"
         }
-
-        dynamic apiApplication "SignIn" "Summarises how the sign in feature works in the single-page application." {
-            singlePageApplication -> signinController "Submits credentials to"
-            signinController -> securityComponent "Validates credentials using"
-            securityComponent -> database "select * from users where username = ?"
-            database -> securityComponent "Returns user data to"
-            securityComponent -> signinController "Returns true if the hashed password matches"
-            signinController -> singlePageApplication "Sends back an authentication token to"
-            autoLayout
-        }
-
-        deployment internetBankingSystem "Development" "DevelopmentDeployment" {
-            include *
-            animation {
-                developerSinglePageApplicationInstance
-                developerWebApplicationInstance developerApiApplicationInstance
-                developerDatabaseInstance
+        dynamic collection "RepeatDeposit" {
+            title "When the locker misses the acknowledgement"
+            properties {
+                "plantuml.sequenceDiagram" "true"
             }
-            autoLayout
+            locker -> api "Report deposit D-1042"
+            api -> store "Commit receipt and outgoing messages"
+            api -> locker "Send receipt (connection drops)"
+            locker -> api "Retry deposit D-1042"
+            api -> store "Read the existing receipt"
+            api -> locker "Return the original receipt"
         }
-
-        deployment internetBankingSystem "Live" "LiveDeployment" {
+        deployment collection "Production" "ProductionDeployment" {
             include *
-            animation {
-                liveSinglePageApplicationInstance
-                liveMobileAppInstance
-                liveWebApplicationInstance liveApiApplicationInstance
-                livePrimaryDatabaseInstance
-                liveSecondaryDatabaseInstance
-            }
-            autoLayout
+            title "From the locker site to the collection cloud"
+            autoLayout lr
         }
 
         styles {
+            element "Group" {
+                color #705669
+            }
             element "Person" {
-                color #ffffff
-                fontSize 22
                 shape Person
-            }
-            element "Customer" {
-                background #686868
-            }
-            element "Bank Staff" {
-                background #08427B
+                background #ffd166
+                color #322338
             }
             element "Software System" {
-                background #1168bd
+                background #5c2857
                 color #ffffff
             }
-            element "External System" {
-                background #686868
-            }
-            element "Existing System" {
-                background #999999
+            element "Partner" {
+                background #315aaa
                 color #ffffff
             }
-            element "Container" {
-                background #438dd5
+            element "Application" {
+                background #b13f23
                 color #ffffff
             }
-            element "Web Browser" {
-                shape WebBrowser
-            }
-            element "Mobile App" {
-                shape MobileDeviceLandscape
+            element "Component" {
+                background #ffdfc2
+                color #322338
             }
             element "Database" {
                 shape Cylinder
-            }
-            element "Component" {
-                background #85bbf0
-                color #000000
-            }
-            element "Failover" {
-                opacity 25
+                background #a6dfbf
+                color #183e31
             }
             relationship "Relationship" {
                 style solid
-            }
-            // Shrinks the view description that renders as a subtitle under the diagram
-            // title (Structurizr 6.x renders view.description as a second title line).
-            element "Diagram:Description" {
-                fontSize 12
             }
         }
     }

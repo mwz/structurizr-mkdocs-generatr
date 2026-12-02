@@ -31,11 +31,10 @@ class WorkspaceTest extends CatsEffectSuite:
     val workspace = Workspace(conf).get()
 
     val expectedSystems = Set(
-      "Acquirer",
-      "ATM",
-      "E-mail System",
-      "Internet Banking System",
-      "Mainframe Banking System"
+      "Carrier Tracking",
+      "Locker Control",
+      "Parcel Collection",
+      "SMS Provider"
     )
 
     val systems = workspace.map(_.getModel().getSoftwareSystems().asScala.toSet.map(_.getName()))

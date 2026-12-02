@@ -18,7 +18,7 @@
       "request": "launch",
       "name": "Scala - example project",
       "mainClass": "io.github.mwz.structurizr.mkdocs.Main",
-      "args": ["--path", "example"],
+      "args": ["--path", "example", "--assets-dir", "pictures"],
       "jvmOptions": [],
       "env": {}
     }
