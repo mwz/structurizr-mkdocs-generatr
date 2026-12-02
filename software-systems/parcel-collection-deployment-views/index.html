@@ -1,0 +1,1228 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../parcel-collection-dynamic-views/">
+      
+      
+        <link rel="next" href="../parcel-collection-dependencies/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Deployment views - Parcel locker network</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Parcel locker network" class="md-header__button md-logo" aria-label="Parcel locker network" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Parcel locker network
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Deployment views
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mwz/structurizr-mkdocs-generatr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Parcel locker network" class="md-nav__button md-logo" aria-label="Parcel locker network" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Parcel locker network
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mwz/structurizr-mkdocs-generatr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel locker network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/01-from-deposit-to-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From deposit to collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/02-missing-collection-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigate a missing collection code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Systems - Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery partners
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delivery partners
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_1" id="__nav_5_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carrier Tracking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Carrier Tracking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carrier-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carrier-tracking-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_2">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMS Provider
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SMS Provider
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sms-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sms-provider-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Locker network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_1" id="__nav_5_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Control
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Locker Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-context-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-container-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Collection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parcel Collection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-context-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-container-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-component-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-dynamic-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Deployment views</h1>
+
+<p>From the locker site to the collection cloud</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">SVG</label><label for="__tabbed_1_2">PNG</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p></p><center><svg contentstyletype="text/css" data-diagram-type="DESCRIPTION" preserveAspectRatio="meet" version="1.1" viewBox="0 0 1260 680" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" zoomAndPan="magnify"><?plantuml 1.2026.10?><defs></defs><g font-family="sans-serif" lengthAdjust="spacing"><g class="title" data-source-line="1"><text fill="#444" font-size="24" font-weight="700" textLength="583.277" x="335.201" y="32.277">From the locker site to the collection cloud</text></g><!--cluster Production.Lockersite--><g class="cluster" data-qualified-name="Production.Lockersite" data-source-line="115" id="ent0001"><rect fill="#FFF" height="321" style="stroke:#444;stroke-width:1;" width="278.94" x="7" y="152.938"></rect><text fill="#444" font-size="16" font-weight="700" textLength="60.055" x="96.904" y="169.789">Locker</text><text fill="#444" font-size="16" font-weight="700" x="156.958" y="169.789">&nbsp;</text><text fill="#444" font-size="16" font-weight="700" textLength="33.508" x="162.529" y="169.789">site</text></g><!--cluster Production.Lockersite.Cabinetcontroller--><g class="cluster" data-qualified-name="Production.Lockersite.Production.Lockersite.Cabinetcontroller" data-source-line="115" id="ent0002"><rect fill="#FFF" height="252" style="stroke:#444;stroke-width:1;" width="230.94" x="31" y="197.938"></rect><text fill="#444" font-size="16" font-weight="700" textLength="69.367" x="64.947" y="214.789">Cabinet</text><text fill="#444" font-size="16" font-weight="700" x="134.314" y="214.789">&nbsp;</text><text fill="#444" font-size="16" font-weight="700" textLength="88.109" x="139.884" y="214.789">controller</text><text fill="#444" font-size="12" textLength="69.188" x="56.775" y="229.701">[Embedded</text><text fill="#444" font-size="12" x="125.962" y="229.701">&nbsp;</text><text fill="#444" font-size="12" textLength="32.332" x="129.777" y="229.701">Linux</text><text fill="#444" font-size="12" x="162.109" y="229.701">&nbsp;</text><text fill="#444" font-size="12" textLength="22.576" x="165.923" y="229.701">and</text><text fill="#444" font-size="12" x="188.499" y="229.701">&nbsp;</text><text fill="#444" font-size="12" textLength="43.852" x="192.314" y="229.701">SQLite]</text><text fill="#444" font-size="14" x="144.245" y="245.526">&nbsp;</text><text fill="#444" font-size="14" textLength="43.101" x="47.633" y="261.823">Reads</text><text fill="#444" font-size="14" x="90.733" y="261.823">&nbsp;</text><text fill="#444" font-size="14" textLength="22.976" x="95.183" y="261.823">the</text><text fill="#444" font-size="14" x="118.159" y="261.823">&nbsp;</text><text fill="#444" font-size="14" textLength="55.686" x="122.609" y="261.823">scanner</text><text fill="#444" font-size="14" x="178.295" y="261.823">&nbsp;</text><text fill="#444" font-size="14" textLength="26.339" x="182.745" y="261.823">and</text><text fill="#444" font-size="14" x="209.084" y="261.823">&nbsp;</text><text fill="#444" font-size="14" textLength="31.773" x="213.534" y="261.823">door</text><text fill="#444" font-size="14" textLength="50.846" x="51.71" y="278.12">sensor,</text><text fill="#444" font-size="14" x="102.556" y="278.12">&nbsp;</text><text fill="#444" font-size="14" textLength="26.339" x="107.006" y="278.12">and</text><text fill="#444" font-size="14" x="133.345" y="278.12">&nbsp;</text><text fill="#444" font-size="14" textLength="40.065" x="137.795" y="278.12">saves</text><text fill="#444" font-size="14" x="177.861" y="278.12">&nbsp;</text><text fill="#444" font-size="14" textLength="58.919" x="182.311" y="278.12">deposits</text><text fill="#444" font-size="14" textLength="49.246" x="121.847" y="294.417">locally.</text></g><!--cluster Production.Collectioncloud--><g class="cluster" data-qualified-name="Production.Collectioncloud" data-source-line="115" id="ent0004"><rect fill="#FFF" height="425" style="stroke:#444;stroke-width:1;" width="754.74" x="491.94" y="55.938"></rect><text fill="#444" font-size="16" font-weight="700" textLength="89.555" x="797.345" y="72.789">Collection</text><text fill="#444" font-size="16" font-weight="700" x="886.9" y="72.789">&nbsp;</text><text fill="#444" font-size="16" font-weight="700" textLength="48.805" x="892.47" y="72.789">cloud</text></g><!--cluster Production.Collectioncloud.Applicationservice--><g class="cluster" data-qualified-name="Production.Collectioncloud.Production.Collectioncloud.Applicationservice" data-source-line="115" id="ent0005"><rect fill="#FFF" height="356" style="stroke:#444;stroke-width:1;" width="245.97" x="515.94" y="100.938"></rect><text fill="#444" font-size="16" font-weight="700" textLength="102.055" x="552.855" y="117.789">Application</text><text fill="#444" font-size="16" font-weight="700" x="654.909" y="117.789">&nbsp;</text><text fill="#444" font-size="16" font-weight="700" textLength="64.516" x="660.48" y="117.789">service</text></g><!--cluster Production.Collectioncloud.Manageddatabase--><g class="cluster" data-qualified-name="Production.Collectioncloud.Production.Collectioncloud.Manageddatabase" data-source-line="115" id="ent0008"><rect fill="#FFF" height="179" style="stroke:#444;stroke-width:1;" width="246.77" x="975.91" y="211.938"></rect><text fill="#444" font-size="16" font-weight="700" textLength="82.664" x="1013.518" y="228.789">Managed</text><text fill="#444" font-size="16" font-weight="700" x="1096.182" y="228.789">&nbsp;</text><text fill="#444" font-size="16" font-weight="700" textLength="83.32" x="1101.752" y="228.789">database</text></g><!--entity Production.Lockersite.Cabinetcontroller.LockerControl_1--><g class="entity" data-qualified-name="Production.Lockersite.Production.Lockersite.Cabinetcontroller.Production.Lockersite.Cabinetcontroller.LockerControl_1" data-source-line="203" id="ent0003"><rect fill="#5C2857" height="120.109" style="stroke:#401C3C;stroke-width:0.5;" width="198.944" x="47" y="313.888"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="60.055" x="80.589" y="338.739">Locker</text><text fill="#FFF" font-size="16" font-weight="700" x="140.644" y="338.739">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="66.141" x="146.214" y="338.739">Control</text><text fill="#FFF" font-size="14" x="144.247" y="355.508">&nbsp;</text><text fill="#FFF" font-size="14" textLength="64.251" x="57" y="371.804">Operates</text><text fill="#FFF" font-size="14" x="121.251" y="371.804">&nbsp;</text><text fill="#FFF" font-size="14" textLength="22.976" x="125.701" y="371.804">the</text><text fill="#FFF" font-size="14" x="148.677" y="371.804">&nbsp;</text><text fill="#FFF" font-size="14" textLength="52.028" x="153.127" y="371.804">cabinet</text><text fill="#FFF" font-size="14" x="205.155" y="371.804">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="209.605" y="371.804">and</text><text fill="#FFF" font-size="14" textLength="41.515" x="58.07" y="388.101">keeps</text><text fill="#FFF" font-size="14" x="99.584" y="388.101">&nbsp;</text><text fill="#FFF" font-size="14" x="104.035" y="388.101">a</text><text fill="#FFF" font-size="14" x="112.614" y="388.101">&nbsp;</text><text fill="#FFF" font-size="14" textLength="32.621" x="117.064" y="388.101">local</text><text fill="#FFF" font-size="14" x="149.685" y="388.101">&nbsp;</text><text fill="#FFF" font-size="14" textLength="45.274" x="154.135" y="388.101">record</text><text fill="#FFF" font-size="14" x="199.41" y="388.101">&nbsp;</text><text fill="#FFF" font-size="14" textLength="31.015" x="203.86" y="388.101">until</text><text fill="#FFF" font-size="14" textLength="22.976" x="61.85" y="404.398">the</text><text fill="#FFF" font-size="14" x="84.826" y="404.398">&nbsp;</text><text fill="#FFF" font-size="14" textLength="37.912" x="89.276" y="404.398">cloud</text><text fill="#FFF" font-size="14" x="127.188" y="404.398">&nbsp;</text><text fill="#FFF" font-size="14" textLength="99.456" x="131.638" y="404.398">acknowledges</text><text fill="#FFF" font-size="14" textLength="33.763" x="99.328" y="420.695">each</text><text fill="#FFF" font-size="14" x="133.091" y="420.695">&nbsp;</text><text fill="#FFF" font-size="14" textLength="56.075" x="137.541" y="420.695">deposit.</text></g><!--entity Production.Collectioncloud.Applicationservice.CollectionAPI_1--><g class="entity" data-qualified-name="Production.Collectioncloud.Production.Collectioncloud.Applicationservice.Production.Collectioncloud.Applicationservice.CollectionAPI_1" data-source-line="71" id="ent0006"><rect fill="#B13F23" height="134.078" style="stroke:#7B2C18;stroke-width:0.5;" width="198.869" x="539.49" y="306.898"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="89.555" x="576.331" y="331.749">Collection</text><text fill="#FFF" font-size="16" font-weight="700" x="665.886" y="331.749">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="30.063" x="671.456" y="331.749">API</text><text fill="#FFF" font-size="12" font-style="italic" textLength="35.602" x="595.384" y="346.661">[HTTP</text><text fill="#FFF" font-size="12" font-style="italic" x="630.985" y="346.661">&nbsp;</text><text fill="#FFF" font-size="12" font-style="italic" textLength="47.666" x="634.8" y="346.661">service]</text><text fill="#FFF" font-size="14" x="636.699" y="362.486">&nbsp;</text><text fill="#FFF" font-size="14" textLength="55.255" x="549.49" y="378.783">Accepts</text><text fill="#FFF" font-size="14" x="604.745" y="378.783">&nbsp;</text><text fill="#FFF" font-size="14" textLength="88.375" x="609.195" y="378.783">registrations</text><text fill="#FFF" font-size="14" x="697.57" y="378.783">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="702.02" y="378.783">and</text><text fill="#FFF" font-size="14" textLength="63.369" x="573.262" y="395.08">deposits,</text><text fill="#FFF" font-size="14" x="636.631" y="395.08">&nbsp;</text><text fill="#FFF" font-size="14" textLength="63.506" x="641.081" y="395.08">validates</text><text fill="#FFF" font-size="14" textLength="67.17" x="567.192" y="411.377">collection</text><text fill="#FFF" font-size="14" x="634.362" y="411.377">&nbsp;</text><text fill="#FFF" font-size="14" textLength="41.057" x="638.812" y="411.377">codes</text><text fill="#FFF" font-size="14" x="679.868" y="411.377">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="684.319" y="411.377">and</text><text fill="#FFF" font-size="14" textLength="52.568" x="570.958" y="427.674">records</text><text fill="#FFF" font-size="14" x="623.527" y="427.674">&nbsp;</text><text fill="#FFF" font-size="14" textLength="78.914" x="627.977" y="427.674">collections.</text></g><!--entity Production.Collectioncloud.Applicationservice.NotificationWorker_1--><g class="entity" data-qualified-name="Production.Collectioncloud.Production.Collectioncloud.Applicationservice.Production.Collectioncloud.Applicationservice.NotificationWorker_1" data-source-line="71" id="ent0007"><rect fill="#B13F23" height="134.078" style="stroke:#7B2C18;stroke-width:0.5;" width="213.963" x="531.94" y="137.897"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="105.758" x="550.3" y="162.749">Notification</text><text fill="#FFF" font-size="16" font-weight="700" x="656.058" y="162.749">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="65.914" x="661.628" y="162.749">Worker</text><text fill="#FFF" font-size="12" font-style="italic" textLength="76.535" x="573.217" y="177.661">[Background</text><text fill="#FFF" font-size="12" font-style="italic" x="649.753" y="177.661">&nbsp;</text><text fill="#FFF" font-size="12" font-style="italic" textLength="51.059" x="653.567" y="177.661">process]</text><text fill="#FFF" font-size="14" x="636.696" y="193.486">&nbsp;</text><text fill="#FFF" font-size="14" textLength="77.396" x="571.625" y="209.783">Dispatches</text><text fill="#FFF" font-size="14" x="649.022" y="209.783">&nbsp;</text><text fill="#FFF" font-size="14" textLength="52.746" x="653.472" y="209.783">queued</text><text fill="#FFF" font-size="14" textLength="67.17" x="541.94" y="226.08">collection</text><text fill="#FFF" font-size="14" x="609.11" y="226.08">&nbsp;</text><text fill="#FFF" font-size="14" textLength="41.057" x="613.56" y="226.08">codes</text><text fill="#FFF" font-size="14" x="654.617" y="226.08">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="659.067" y="226.08">and</text><text fill="#FFF" font-size="14" x="685.406" y="226.08">&nbsp;</text><text fill="#FFF" font-size="14" textLength="46.047" x="689.856" y="226.08">carrier</text><text fill="#FFF" font-size="14" textLength="61.072" x="564.177" y="242.377">updates.</text><text fill="#FFF" font-size="14" x="625.25" y="242.377">&nbsp;</text><text fill="#FFF" font-size="14" textLength="56.54" x="629.7" y="242.377">Records</text><text fill="#FFF" font-size="14" x="686.24" y="242.377">&nbsp;</text><text fill="#FFF" font-size="14" textLength="22.976" x="690.69" y="242.377">the</text><text fill="#FFF" font-size="14" textLength="61.441" x="547.58" y="258.674">outcome</text><text fill="#FFF" font-size="14" x="609.021" y="258.674">&nbsp;</text><text fill="#FFF" font-size="14" textLength="13.494" x="613.471" y="258.674">of</text><text fill="#FFF" font-size="14" x="626.965" y="258.674">&nbsp;</text><text fill="#FFF" font-size="14" textLength="33.763" x="631.416" y="258.674">each</text><text fill="#FFF" font-size="14" x="665.178" y="258.674">&nbsp;</text><text fill="#FFF" font-size="14" textLength="60.635" x="669.628" y="258.674">attempt.</text></g><!--entity Production.Collectioncloud.Manageddatabase.ParcelStore_1--><g class="entity" data-qualified-name="Production.Collectioncloud.Production.Collectioncloud.Manageddatabase.Production.Collectioncloud.Manageddatabase.ParcelStore_1" data-source-line="75" id="ent0009"><path d="M991.91,258.548 C991.91,248.548 1099.295,248.548 1099.295,248.548 C1099.295,248.548 1206.68,248.548 1206.68,258.548 L1206.68,365.329 C1206.68,375.329 1099.295,375.329 1099.295,375.329 C1099.295,375.329 991.91,375.329 991.91,365.329 L991.91,258.548" fill="#A6DFBF" style="stroke:#749C85;stroke-width:0.5;"></path><path d="M991.91,258.548 C991.91,268.548 1099.295,268.548 1099.295,268.548 C1099.295,268.548 1206.68,268.548 1206.68,258.548" fill="none" style="stroke:#749C85;stroke-width:0.5;"></path><text fill="#183E31" font-size="16" font-weight="700" textLength="56.234" x="1043.939" y="287.399">Parcel</text><text fill="#183E31" font-size="16" font-weight="700" x="1100.174" y="287.399">&nbsp;</text><text fill="#183E31" font-size="16" font-weight="700" textLength="48.906" x="1105.744" y="287.399">Store</text><text fill="#183E31" font-size="12" font-style="italic" textLength="78.58" x="1060.005" y="302.311">[PostgreSQL]</text><text fill="#183E31" font-size="14" x="1097.07" y="318.136">&nbsp;</text><text fill="#183E31" font-size="14" textLength="39.163" x="1001.91" y="334.433">Holds</text><text fill="#183E31" font-size="14" x="1041.073" y="334.433">&nbsp;</text><text fill="#183E31" font-size="14" textLength="43.422" x="1045.523" y="334.433">parcel</text><text fill="#183E31" font-size="14" x="1088.945" y="334.433">&nbsp;</text><text fill="#183E31" font-size="14" textLength="47.209" x="1093.395" y="334.433">states,</text><text fill="#183E31" font-size="14" x="1140.604" y="334.433">&nbsp;</text><text fill="#183E31" font-size="14" textLength="51.625" x="1145.055" y="334.433">deposit</text><text fill="#183E31" font-size="14" textLength="56.239" x="1018.45" y="350.73">receipts</text><text fill="#183E31" font-size="14" x="1074.689" y="350.73">&nbsp;</text><text fill="#183E31" font-size="14" textLength="26.339" x="1079.139" y="350.73">and</text><text fill="#183E31" font-size="14" x="1105.478" y="350.73">&nbsp;</text><text fill="#183E31" font-size="14" textLength="70.212" x="1109.928" y="350.73">messages</text><text fill="#183E31" font-size="14" textLength="51.058" x="1027.668" y="367.027">waiting</text><text fill="#183E31" font-size="14" x="1078.725" y="367.027">&nbsp;</text><text fill="#183E31" font-size="14" textLength="19.25" x="1083.176" y="367.027">for</text><text fill="#183E31" font-size="14" x="1102.426" y="367.027">&nbsp;</text><text fill="#183E31" font-size="14" textLength="64.046" x="1106.876" y="367.027">dispatch.</text></g><!--link Production.Lockersite.Cabinetcontroller.LockerControl_1 to Production.Collectioncloud.Applicationservice.CollectionAPI_1--><g class="link" data-entity-1="ent0003" data-entity-2="ent0006" data-link-type="dependency" data-source-line="1803" id="lnk10"><path aria-hidden="true" class="link-hit" d="M246.43,373.938 C331.63,373.938 445.96,373.938 531.12,373.938" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M246.43,373.938 C331.63,373.938 445.96,373.938 531.12,373.938" fill="none" id="Production.Lockersite.Cabinetcontroller.LockerControl_1-to-Production.Collectioncloud.Applicationservice.CollectionAPI_1" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="539.12,373.938,531.12,370.938,531.12,376.938,539.12,373.938" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="53.01" x="317.099" y="329.076">Reports</text><text fill="#444" font-size="12" font-weight="700" x="370.109" y="329.076">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="57.697" x="374.287" y="329.076">deposits</text><text fill="#444" font-size="12" font-weight="700" x="431.984" y="329.076">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="436.162" y="329.076">and</text><text fill="#444" font-size="12" font-weight="700" textLength="77.174" x="302.94" y="343.045">collections,</text><text fill="#444" font-size="12" font-weight="700" x="380.114" y="343.045">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="384.292" y="343.045">and</text><text fill="#444" font-size="12" font-weight="700" x="409.522" y="343.045">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="61.852" x="413.7" y="343.045">validates</text><text fill="#444" font-size="12" font-weight="700" textLength="39.229" x="369.631" y="357.014">codes</text><text fill="#444" font-size="12" font-style="italic" textLength="81.521" x="348.485" y="370.982">[JSON/HTTPS]</text></g><!--link Production.Collectioncloud.Applicationservice.CollectionAPI_1 to Production.Collectioncloud.Manageddatabase.ParcelStore_1--><g class="link" data-entity-1="ent0006" data-entity-2="ent0009" data-link-type="dependency" data-source-line="1803" id="lnk11"><path aria-hidden="true" class="link-hit" d="M738.82,360.558 C813.3,350.488 907.342,337.771 983.652,327.441" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M738.82,360.558 C813.3,350.488 907.342,337.771 983.652,327.441" fill="none" id="Production.Collectioncloud.Applicationservice.CollectionAPI_1-to-Production.Collectioncloud.Manageddatabase.ParcelStore_1" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="991.58,326.368,983.25,324.468,984.055,330.414,991.58,326.368" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="41.209" x="781.41" y="301.126">Reads</text><text fill="#444" font-size="12" font-weight="700" x="822.619" y="301.126">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="826.797" y="301.126">and</text><text fill="#444" font-size="12" font-weight="700" x="852.027" y="301.126">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="54.838" x="856.205" y="301.126">updates</text><text fill="#444" font-size="12" font-weight="700" x="911.043" y="301.126">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="41.971" x="915.221" y="301.126">parcel</text><text fill="#444" font-size="12" font-weight="700" textLength="51.064" x="843.768" y="315.095">records</text><text fill="#444" font-size="12" font-style="italic" textLength="33.111" x="852.745" y="329.064">[SQL]</text></g><!--link Production.Collectioncloud.Applicationservice.NotificationWorker_1 to Production.Collectioncloud.Manageddatabase.ParcelStore_1--><g class="link" data-entity-1="ent0007" data-entity-2="ent0009" data-link-type="dependency" data-source-line="1803" id="lnk12"><path aria-hidden="true" class="link-hit" d="M746.24,229.758 C820.02,246.978 910.139,268.02 983.979,285.25" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M746.24,229.758 C820.02,246.978 910.139,268.02 983.979,285.25" fill="none" id="Production.Collectioncloud.Applicationservice.NotificationWorker_1-to-Production.Collectioncloud.Manageddatabase.ParcelStore_1" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="991.77,287.068,984.661,282.328,983.298,288.171,991.77,287.068" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="44.777" x="778.977" y="208.686">Claims</text><text fill="#444" font-size="12" font-weight="700" x="823.755" y="208.686">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="60.604" x="827.932" y="208.686">outgoing</text><text fill="#444" font-size="12" font-weight="700" x="888.536" y="208.686">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="66.896" x="892.714" y="208.686">messages</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="778.91" y="222.655">and</text><text fill="#444" font-size="12" font-weight="700" x="804.14" y="222.655">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="38.344" x="808.318" y="222.655">saves</text><text fill="#444" font-size="12" font-weight="700" x="846.662" y="222.655">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="57.926" x="850.84" y="222.655">dispatch</text><text fill="#444" font-size="12" font-weight="700" x="908.765" y="222.655">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="46.734" x="912.943" y="222.655">results</text><text fill="#444" font-size="12" font-style="italic" textLength="33.111" x="852.738" y="236.624">[SQL]</text></g><g class="legend" data-source-line="1577"><rect fill="none" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="507.938"></rect><text fill="#000" font-size="14" font-weight="700" textLength="57.921" x="1056.765" y="520.933">Legend</text><text fill="#FFF" font-size="14" x="1119.56" y="520.933">&nbsp;</text><rect fill="#1168BD" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="524.234"></rect><text fill="#3C7FC0" font-size="14" x="1061.215" y="537.229">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="537.229">&nbsp;</text><text fill="#FFF" font-size="14" textLength="50.613" x="1077.82" y="537.229">system</text><text fill="#FFF" font-size="14" x="1132.883" y="537.229">&nbsp;</text><rect fill="#438DD5" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="540.531"></rect><text fill="#3C7FC0" font-size="14" x="1061.215" y="553.526">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="553.526">&nbsp;</text><text fill="#FFF" font-size="14" textLength="66.336" x="1077.82" y="553.526">container</text><text fill="#FFF" font-size="14" x="1148.606" y="553.526">&nbsp;</text><rect fill="#FFF" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="556.828"></rect><text fill="#A2A2A2" font-size="14" x="1061.215" y="569.823">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="569.823">&nbsp;</text><text fill="#000" font-size="14" textLength="34.938" x="1077.82" y="569.823">node</text><text fill="#FFF" font-size="14" x="1117.208" y="569.823">&nbsp;</text><rect fill="#5C2857" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="573.125"></rect><text fill="#401C3C" font-size="14" x="1061.215" y="586.12">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="586.12">&nbsp;</text><text fill="#FFF" font-size="14" textLength="118.925" x="1077.82" y="586.12">Software System</text><text fill="#FFF" font-size="10" textLength="31.035" x="1201.195" y="587.063">(solid)</text><text fill="#FFF" font-size="14" x="1232.23" y="586.12">&nbsp;</text><rect fill="#FFF" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="589.422"></rect><text fill="#444" font-size="14" x="1061.215" y="602.417">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="602.417">&nbsp;</text><text fill="#444" font-size="14" textLength="57.962" x="1077.82" y="602.417">Element</text><text fill="#444" font-size="10" textLength="31.035" x="1140.232" y="603.36">(solid)</text><text fill="#FFF" font-size="14" x="1171.267" y="602.417">&nbsp;</text><rect fill="#B13F23" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="605.719"></rect><text fill="#7B2C18" font-size="14" x="1061.215" y="618.714">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="618.714">&nbsp;</text><text fill="#FFF" font-size="14" textLength="78.224" x="1077.82" y="618.714">Application</text><text fill="#FFF" font-size="10" textLength="31.035" x="1160.493" y="619.657">(solid)</text><text fill="#FFF" font-size="14" x="1191.529" y="618.714">&nbsp;</text><rect fill="#A6DFBF" height="16.297" style="stroke:none;" width="179.915" x="1056.765" y="622.016"></rect><text fill="#749C85" font-size="14" x="1061.215" y="635.011">▯</text><text fill="#FFF" font-size="14" x="1068.919" y="635.011">&nbsp;</text><text fill="#183E31" font-size="14" textLength="66.801" x="1077.82" y="635.011">Database</text><text fill="#183E31" font-size="10" textLength="31.035" x="1149.071" y="635.954">(solid)</text><text fill="#FFF" font-size="14" x="1180.106" y="635.011">&nbsp;</text><text fill="#444" font-size="14" x="1061.215" y="651.308">─</text><text fill="#FFF" font-size="14" x="1069.644" y="651.308">&nbsp;</text><text fill="#444" font-size="14" textLength="86.57" x="1078.544" y="651.308">Relationship</text><text fill="#FFF" font-size="14" x="1169.565" y="651.308">&nbsp;</text><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="507.938" y2="507.938"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="524.234" y2="524.234"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="540.531" y2="540.531"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="556.828" y2="556.828"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="573.125" y2="573.125"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="589.422" y2="589.422"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="605.719" y2="605.719"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="622.016" y2="622.016"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="638.313" y2="638.313"></line><line style="stroke:none;" x1="1056.765" x2="1236.68" y1="654.609" y2="654.609"></line><line style="stroke:none;" x1="1056.765" x2="1056.765" y1="507.938" y2="654.609"></line><line style="stroke:none;" x1="1236.68" x2="1236.68" y1="507.938" y2="654.609"></line></g></g></svg></center><p></p>
+</div>
+<div class="tabbed-block">
+<p></p><center><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/ProductionDeployment.png" data-desc-position="bottom"><img alt="ProductionDeploymentPNG" src="../../img/ProductionDeployment.png"></a></center><p></p>
+</div>
+</div>
+</div>
+<div style="font-size: small; font-style: italic;">
+02/12/2026 @ 02:12
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/@mwz/techdocs-mkdocs-svg-viewer@0.3.0/dist/svg-viewer.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

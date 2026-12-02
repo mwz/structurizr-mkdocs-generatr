@@ -1,0 +1,1229 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../parcel-collection/">
+      
+      
+        <link rel="next" href="../parcel-collection-container-views/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Context views - Parcel locker network</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Parcel locker network" class="md-header__button md-logo" aria-label="Parcel locker network" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Parcel locker network
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Context views
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mwz/structurizr-mkdocs-generatr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Parcel locker network" class="md-nav__button md-logo" aria-label="Parcel locker network" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    Parcel locker network
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mwz/structurizr-mkdocs-generatr" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel locker network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/01-from-deposit-to-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From deposit to collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/02-missing-collection-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investigate a missing collection code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Systems - Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delivery partners
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Delivery partners
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_1" id="__nav_5_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carrier Tracking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Carrier Tracking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carrier-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../carrier-tracking-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_2">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMS Provider
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SMS Provider
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sms-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sms-provider-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Locker network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_1" id="__nav_5_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Locker Control
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Locker Control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-context-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-container-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../locker-control-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Collection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parcel Collection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-container-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-component-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-dynamic-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-deployment-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcel-collection-dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Context views</h1>
+
+<p>Who exchanges data with Parcel Collection?</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">SVG</label><label for="__tabbed_1_2">PNG</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p></p><center><svg contentstyletype="text/css" data-diagram-type="DESCRIPTION" preserveAspectRatio="meet" version="1.1" viewBox="0 0 1148 563" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" zoomAndPan="magnify"><?plantuml 1.2026.10?><defs></defs><g font-family="sans-serif" lengthAdjust="spacing"><g class="title" data-source-line="1"><text fill="#444" font-size="24" font-weight="700" textLength="598.523" x="271.548" y="32.277">Who exchanges data with Parcel Collection?</text><text fill="#444" font-size="24" font-weight="700" textLength="433.102" x="354.259" y="60.215">Operated by Collection Services</text></g><!--cluster group_1--><g class="cluster" data-qualified-name="group_1" data-source-line="1690" id="ent0001"><rect fill="none" height="296" rx="2.5" ry="2.5" style="stroke:#705669;stroke-width:1;stroke-dasharray:7,7;" width="242.27" x="892.35" y="83.875"></rect><text fill="#705669" font-size="16" font-weight="700" textLength="74.703" x="934.626" y="100.727">Delivery</text><text fill="#705669" font-size="16" font-weight="700" x="1009.329" y="100.727">&nbsp;</text><text fill="#705669" font-size="16" font-weight="700" textLength="77.445" x="1014.899" y="100.727">partners</text></g><!--cluster group_2--><g class="cluster" data-qualified-name="group_2" data-source-line="1690" id="ent0004"><rect fill="none" height="173" rx="2.5" ry="2.5" style="stroke:#705669;stroke-width:1;stroke-dasharray:7,7;" width="654.35" x="7" y="131.875"></rect><text fill="#705669" font-size="16" font-weight="700" textLength="60.055" x="264.265" y="148.727">Locker</text><text fill="#705669" font-size="16" font-weight="700" x="324.32" y="148.727">&nbsp;</text><text fill="#705669" font-size="16" font-weight="700" textLength="74.195" x="329.89" y="148.727">network</text></g><!--entity CarrierTracking--><g class="entity" data-qualified-name="group_1.CarrierTracking" data-source-line="203" id="ent0002"><a href="../../software-systems/carrier-tracking/" target="_top" title="../../software-systems/carrier-tracking/" xlink:actuate="onRequest" xlink:href="../../software-systems/carrier-tracking/" xlink:show="new" xlink:title="../../software-systems/carrier-tracking/" xlink:type="simple"><rect fill="#315AAA" height="103.813" style="stroke:#223E76;stroke-width:0.5;" width="210.265" x="908.35" y="120.965"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="62.547" x="940.396" y="145.817">Carrier</text><text fill="#FFF" font-size="16" font-weight="700" x="1002.943" y="145.817">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="78.055" x="1008.514" y="145.817">Tracking</text><text fill="#FFF" font-size="14" x="1011.257" y="162.585">&nbsp;</text><text fill="#FFF" font-size="14" textLength="65.563" x="918.35" y="178.882">Registers</text><text fill="#FFF" font-size="14" x="983.913" y="178.882">&nbsp;</text><text fill="#FFF" font-size="14" textLength="65.085" x="988.364" y="178.882">expected</text><text fill="#FFF" font-size="14" x="1053.449" y="178.882">&nbsp;</text><text fill="#FFF" font-size="14" textLength="50.716" x="1057.899" y="178.882">parcels</text><text fill="#FFF" font-size="14" textLength="26.339" x="946.015" y="195.179">and</text><text fill="#FFF" font-size="14" x="972.354" y="195.179">&nbsp;</text><text fill="#FFF" font-size="14" textLength="43.477" x="976.804" y="195.179">shows</text><text fill="#FFF" font-size="14" x="1020.281" y="195.179">&nbsp;</text><text fill="#FFF" font-size="14" textLength="56.219" x="1024.731" y="195.179">delivery</text><text fill="#FFF" font-size="14" textLength="61.052" x="932.517" y="211.476">progress</text><text fill="#FFF" font-size="14" x="993.569" y="211.476">&nbsp;</text><text fill="#FFF" font-size="14" textLength="14.055" x="998.019" y="211.476">to</text><text fill="#FFF" font-size="14" x="1012.074" y="211.476">&nbsp;</text><text fill="#FFF" font-size="14" textLength="22.976" x="1016.524" y="211.476">the</text><text fill="#FFF" font-size="14" x="1039.5" y="211.476">&nbsp;</text><text fill="#FFF" font-size="14" textLength="50.497" x="1043.95" y="211.476">carrier.</text></a></g><!--entity SMSProvider--><g class="entity" data-qualified-name="group_1.SMSProvider" data-source-line="203" id="ent0003"><a href="../../software-systems/sms-provider/" target="_top" title="../../software-systems/sms-provider/" xlink:actuate="onRequest" xlink:href="../../software-systems/sms-provider/" xlink:show="new" xlink:title="../../software-systems/sms-provider/" xlink:type="simple"><rect fill="#315AAA" height="103.813" style="stroke:#223E76;stroke-width:0.5;" width="205.944" x="910.51" y="259.965"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="38.969" x="952.853" y="284.817">SMS</text><text fill="#FFF" font-size="16" font-weight="700" x="991.822" y="284.817">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="76.719" x="997.392" y="284.817">Provider</text><text fill="#FFF" font-size="14" x="1011.257" y="301.585">&nbsp;</text><text fill="#FFF" font-size="14" textLength="55.255" x="920.51" y="317.882">Accepts</text><text fill="#FFF" font-size="14" x="975.765" y="317.882">&nbsp;</text><text fill="#FFF" font-size="14" textLength="27.877" x="980.215" y="317.882">text</text><text fill="#FFF" font-size="14" x="1008.092" y="317.882">&nbsp;</text><text fill="#FFF" font-size="14" textLength="70.212" x="1012.542" y="317.882">messages</text><text fill="#FFF" font-size="14" x="1082.754" y="317.882">&nbsp;</text><text fill="#FFF" font-size="14" textLength="19.25" x="1087.204" y="317.882">for</text><text fill="#FFF" font-size="14" textLength="56.219" x="924.037" y="334.179">delivery</text><text fill="#FFF" font-size="14" x="980.256" y="334.179">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="984.706" y="334.179">and</text><text fill="#FFF" font-size="14" x="1011.045" y="334.179">&nbsp;</text><text fill="#FFF" font-size="14" textLength="50.36" x="1015.495" y="334.179">reports</text><text fill="#FFF" font-size="14" x="1065.856" y="334.179">&nbsp;</text><text fill="#FFF" font-size="14" textLength="32.621" x="1070.306" y="334.179">their</text><text fill="#FFF" font-size="14" textLength="56.219" x="959.413" y="350.476">delivery</text><text fill="#FFF" font-size="14" x="1015.632" y="350.476">&nbsp;</text><text fill="#FFF" font-size="14" textLength="47.469" x="1020.082" y="350.476">status.</text></a></g><!--entity LockerControl--><g class="entity" data-qualified-name="group_2.LockerControl" data-source-line="203" id="ent0005"><a href="../../software-systems/locker-control-context-views/" target="_top" title="../../software-systems/locker-control-context-views/" xlink:actuate="onRequest" xlink:href="../../software-systems/locker-control-context-views/" xlink:show="new" xlink:title="../../software-systems/locker-control-context-views/" xlink:type="simple"><rect fill="#5C2857" height="120.109" style="stroke:#401C3C;stroke-width:0.5;" width="198.944" x="23" y="168.825"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="60.055" x="56.589" y="193.677">Locker</text><text fill="#FFF" font-size="16" font-weight="700" x="116.644" y="193.677">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="66.141" x="122.214" y="193.677">Control</text><text fill="#FFF" font-size="14" x="120.247" y="210.445">&nbsp;</text><text fill="#FFF" font-size="14" textLength="64.251" x="33" y="226.742">Operates</text><text fill="#FFF" font-size="14" x="97.251" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="22.976" x="101.701" y="226.742">the</text><text fill="#FFF" font-size="14" x="124.677" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="52.028" x="129.127" y="226.742">cabinet</text><text fill="#FFF" font-size="14" x="181.155" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="185.605" y="226.742">and</text><text fill="#FFF" font-size="14" textLength="41.515" x="34.07" y="243.039">keeps</text><text fill="#FFF" font-size="14" x="75.584" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" x="80.035" y="243.039">a</text><text fill="#FFF" font-size="14" x="88.614" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" textLength="32.621" x="93.064" y="243.039">local</text><text fill="#FFF" font-size="14" x="125.685" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" textLength="45.274" x="130.135" y="243.039">record</text><text fill="#FFF" font-size="14" x="175.41" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" textLength="31.015" x="179.86" y="243.039">until</text><text fill="#FFF" font-size="14" textLength="22.976" x="37.85" y="259.336">the</text><text fill="#FFF" font-size="14" x="60.826" y="259.336">&nbsp;</text><text fill="#FFF" font-size="14" textLength="37.912" x="65.276" y="259.336">cloud</text><text fill="#FFF" font-size="14" x="103.188" y="259.336">&nbsp;</text><text fill="#FFF" font-size="14" textLength="99.456" x="107.638" y="259.336">acknowledges</text><text fill="#FFF" font-size="14" textLength="33.763" x="75.328" y="275.633">each</text><text fill="#FFF" font-size="14" x="109.091" y="275.633">&nbsp;</text><text fill="#FFF" font-size="14" textLength="56.075" x="113.541" y="275.633">deposit.</text></a></g><!--entity ParcelCollection--><g class="entity" data-qualified-name="group_2.ParcelCollection" data-source-line="203" id="ent0006"><a href="../../software-systems/parcel-collection-container-views/" target="_top" title="../../software-systems/parcel-collection-container-views/" xlink:actuate="onRequest" xlink:href="../../software-systems/parcel-collection-container-views/" xlink:show="new" xlink:title="../../software-systems/parcel-collection-container-views/" xlink:type="simple"><rect fill="#5C2857" height="120.109" style="stroke:#401C3C;stroke-width:0.5;" width="189.408" x="455.94" y="168.825"></rect><text fill="#FFF" font-size="16" font-weight="700" textLength="56.234" x="474.964" y="193.677">Parcel</text><text fill="#FFF" font-size="16" font-weight="700" x="531.199" y="193.677">&nbsp;</text><text fill="#FFF" font-size="16" font-weight="700" textLength="89.555" x="536.769" y="193.677">Collection</text><text fill="#FFF" font-size="14" x="548.419" y="210.445">&nbsp;</text><text fill="#FFF" font-size="14" textLength="45.985" x="465.94" y="226.742">Tracks</text><text fill="#FFF" font-size="14" x="511.925" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="33.763" x="516.376" y="226.742">each</text><text fill="#FFF" font-size="14" x="550.138" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="43.422" x="554.588" y="226.742">parcel</text><text fill="#FFF" font-size="14" x="598.01" y="226.742">&nbsp;</text><text fill="#FFF" font-size="14" textLength="32.888" x="602.461" y="226.742">from</text><text fill="#FFF" font-size="14" textLength="46.047" x="475.603" y="243.039">carrier</text><text fill="#FFF" font-size="14" x="521.649" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" textLength="81.081" x="526.1" y="243.039">registration</text><text fill="#FFF" font-size="14" x="607.181" y="243.039">&nbsp;</text><text fill="#FFF" font-size="14" textLength="14.055" x="611.631" y="243.039">to</text><text fill="#FFF" font-size="14" textLength="67.17" x="467.249" y="259.336">collection</text><text fill="#FFF" font-size="14" x="534.419" y="259.336">&nbsp;</text><text fill="#FFF" font-size="14" textLength="26.339" x="538.869" y="259.336">and</text><text fill="#FFF" font-size="14" x="565.208" y="259.336">&nbsp;</text><text fill="#FFF" font-size="14" textLength="43.258" x="569.658" y="259.336">issues</text><text fill="#FFF" font-size="14" x="612.916" y="259.336">&nbsp;</text><text fill="#FFF" font-size="14" textLength="16.673" x="617.366" y="259.336">its</text><text fill="#FFF" font-size="14" textLength="67.17" x="495.728" y="275.633">collection</text><text fill="#FFF" font-size="14" x="562.898" y="275.633">&nbsp;</text><text fill="#FFF" font-size="14" textLength="38.213" x="567.348" y="275.633">code.</text></a></g><!--link CarrierTracking to ParcelCollection--><g class="link" data-entity-1="ent0002" data-entity-2="ent0006" data-link-type="dependency" data-source-line="1803" id="lnk7"><path aria-hidden="true" class="link-hit" d="M908.18,168.605 C841.59,167.835 753.73,170.485 677.35,184.875 C666.9,186.845 663.833,187.297 653.213,190.377" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M908.18,168.605 C841.59,167.835 753.73,170.485 677.35,184.875 C666.9,186.845 663.833,187.297 653.213,190.377" fill="none" id="CarrierTracking-to-ParcelCollection" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="645.53,192.605,654.049,193.258,652.378,187.495,645.53,192.605" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="64.16" x="685.35" y="151.664">Registers</text><text fill="#444" font-size="12" font-weight="700" x="749.51" y="151.664">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="62.186" x="753.688" y="151.664">expected</text><text fill="#444" font-size="12" font-weight="700" x="815.873" y="151.664">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="49.113" x="820.051" y="151.664">parcels</text><text fill="#444" font-size="12" font-style="italic" textLength="81.521" x="736.496" y="165.632">[JSON/HTTPS]</text></g><!--link ParcelCollection to CarrierTracking--><g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="dependency" data-source-line="1803" id="lnk9"><path aria-hidden="true" class="link-hit" d="M645.51,242.525 C710.98,249.225 799.95,252.695 876.35,235.875 C888.18,233.275 892.701,232.322 904.461,227.952" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M645.51,242.525 C710.98,249.225 799.95,252.695 876.35,235.875 C888.18,233.275 892.701,232.322 904.461,227.952" fill="none" id="ParcelCollection-to-CarrierTracking" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="911.96,225.165,903.416,225.139,905.506,230.764,911.96,225.165" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="65.121" x="698.35" y="205.014">Publishes</text><text fill="#444" font-size="12" font-weight="700" x="763.471" y="205.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="41.971" x="767.649" y="205.014">parcel</text><text fill="#444" font-size="12" font-weight="700" x="809.62" y="205.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="42.398" x="813.797" y="205.014">status</text><text fill="#444" font-size="12" font-weight="700" textLength="56.168" x="749.189" y="218.982">changes</text><text fill="#444" font-size="12" font-style="italic" textLength="108.047" x="723.249" y="232.951">[Webhook/HTTPS]</text></g><!--link LockerControl to ParcelCollection--><g class="link" data-entity-1="ent0005" data-entity-2="ent0006" data-link-type="dependency" data-source-line="1803" id="lnk8"><path aria-hidden="true" class="link-hit" d="M222.32,228.875 C292.64,228.875 378.54,228.875 447.73,228.875" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M222.32,228.875 C292.64,228.875 378.54,228.875 447.73,228.875" fill="none" id="LockerControl-to-ParcelCollection" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="455.73,228.875,447.73,225.875,447.73,231.875,455.73,228.875" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="53.01" x="267.099" y="184.014">Reports</text><text fill="#444" font-size="12" font-weight="700" x="320.109" y="184.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="57.697" x="324.287" y="184.014">deposits</text><text fill="#444" font-size="12" font-weight="700" x="381.984" y="184.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="386.162" y="184.014">and</text><text fill="#444" font-size="12" font-weight="700" textLength="77.174" x="252.94" y="197.982">collections,</text><text fill="#444" font-size="12" font-weight="700" x="330.114" y="197.982">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="334.292" y="197.982">and</text><text fill="#444" font-size="12" font-weight="700" x="359.522" y="197.982">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="61.852" x="363.7" y="197.982">validates</text><text fill="#444" font-size="12" font-weight="700" textLength="39.229" x="319.631" y="211.951">codes</text><text fill="#444" font-size="12" font-style="italic" textLength="81.521" x="298.485" y="225.92">[JSON/HTTPS]</text></g><!--link ParcelCollection to SMSProvider--><g class="link" data-entity-1="ent0006" data-entity-2="ent0003" data-link-type="dependency" data-source-line="1803" id="lnk10"><path aria-hidden="true" class="link-hit" d="M645.72,287.275 C656.11,291.895 666.77,295.905 677.35,298.875 C753.32,320.185 834.765,322.868 902.125,320.398" fill="none" opacity="0" pointer-events="stroke" stroke="transparent" stroke-width="6"></path><path d="M645.72,287.275 C656.11,291.895 666.77,295.905 677.35,298.875 C753.32,320.185 834.765,322.868 902.125,320.398" fill="none" id="ParcelCollection-to-SMSProvider" style="stroke:#444;stroke-width:1;"></path><polygon fill="#444" points="910.12,320.105,902.015,317.4,902.235,323.396,910.12,320.105" style="stroke:#444;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"></polygon><text fill="#444" font-size="12" font-weight="700" textLength="55.271" x="678.35" y="268.014">Submits</text><text fill="#444" font-size="12" font-weight="700" x="733.621" y="268.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="65.473" x="737.799" y="268.014">collection</text><text fill="#444" font-size="12" font-weight="700" x="803.272" y="268.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="39.229" x="807.45" y="268.014">codes</text><text fill="#444" font-size="12" font-weight="700" x="846.678" y="268.014">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="25.23" x="850.856" y="268.014">and</text><text fill="#444" font-size="12" font-weight="700" textLength="46.031" x="701.497" y="281.982">checks</text><text fill="#444" font-size="12" font-weight="700" x="747.529" y="281.982">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="54.656" x="751.706" y="281.982">delivery</text><text fill="#444" font-size="12" font-weight="700" x="806.363" y="281.982">&nbsp;</text><text fill="#444" font-size="12" font-weight="700" textLength="42.398" x="810.54" y="281.982">status</text><text fill="#444" font-size="12" font-style="italic" textLength="81.521" x="736.457" y="295.951">[JSON/HTTPS]</text></g><g class="legend" data-source-line="1577"><rect fill="none" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="406.875"></rect><text fill="#000" font-size="14" font-weight="700" textLength="57.921" x="778.233" y="419.87">Legend</text><text fill="#FFF" font-size="14" x="841.028" y="419.87">&nbsp;</text><rect fill="#1168BD" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="423.172"></rect><text fill="#3C7FC0" font-size="14" x="782.683" y="436.167">▯</text><text fill="#FFF" font-size="14" x="790.388" y="436.167">&nbsp;</text><text fill="#FFF" font-size="14" textLength="50.613" x="799.288" y="436.167">system</text><text fill="#FFF" font-size="14" x="854.351" y="436.167">&nbsp;</text><rect fill="none" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="439.469"></rect><text fill="#444" font-size="14" x="782.683" y="452.464">▯</text><text fill="#FFF" font-size="14" x="790.388" y="452.464">&nbsp;</text><text fill="#444" font-size="14" textLength="66.705" x="799.288" y="452.464">boundary</text><text fill="#FFF" font-size="14" x="870.443" y="452.464">&nbsp;</text><rect fill="#5C2857" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="455.766"></rect><text fill="#401C3C" font-size="14" x="782.683" y="468.761">▯</text><text fill="#FFF" font-size="14" x="790.388" y="468.761">&nbsp;</text><text fill="#FFF" font-size="14" textLength="118.925" x="799.288" y="468.761">Software System</text><text fill="#FFF" font-size="10" textLength="31.035" x="922.663" y="469.704">(solid)</text><text fill="#FFF" font-size="14" x="953.698" y="468.761">&nbsp;</text><rect fill="#315AAA" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="472.063"></rect><text fill="#223E76" font-size="14" x="782.683" y="485.058">▯</text><text fill="#FFF" font-size="14" x="790.388" y="485.058">&nbsp;</text><text fill="#FFF" font-size="14" textLength="174.884" x="799.288" y="485.058">Software System,Partner</text><text fill="#FFF" font-size="10" textLength="31.035" x="978.622" y="486.001">(solid)</text><text fill="#FFF" font-size="14" x="1009.657" y="485.058">&nbsp;</text><text fill="#444" font-size="14" x="782.683" y="501.354">─</text><text fill="#FFF" font-size="14" x="791.112" y="501.354">&nbsp;</text><text fill="#444" font-size="14" textLength="86.57" x="800.013" y="501.354">Relationship</text><text fill="#FFF" font-size="14" x="891.033" y="501.354">&nbsp;</text><rect fill="#F0E68C" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="504.656"></rect><text fill="#705669" font-size="14" x="782.683" y="517.651">▯</text><text fill="#FFF" font-size="14" x="790.388" y="517.651">&nbsp;</text><text fill="#705669" font-size="14" textLength="192.965" x="799.288" y="517.651">Delivery partners boundary</text><text fill="#705669" font-size="10" textLength="123.467" x="996.703" y="518.595">(last back color, dashed)</text><text fill="#FFF" font-size="14" x="1120.17" y="517.651">&nbsp;</text><rect fill="#F0E68C" height="16.297" style="stroke:none;" width="346.387" x="778.233" y="520.953"></rect><text fill="#705669" font-size="14" x="782.683" y="533.948">▯</text><text fill="#FFF" font-size="14" x="790.388" y="533.948">&nbsp;</text><text fill="#705669" font-size="14" textLength="178.999" x="799.288" y="533.948">Locker network boundary</text><text fill="#705669" font-size="10" textLength="123.467" x="982.737" y="534.892">(last back color, dashed)</text><text fill="#FFF" font-size="14" x="1106.204" y="533.948">&nbsp;</text><line style="stroke:none;" x1="778.233" x2="1124.62" y1="406.875" y2="406.875"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="423.172" y2="423.172"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="439.469" y2="439.469"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="455.766" y2="455.766"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="472.063" y2="472.063"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="488.359" y2="488.359"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="504.656" y2="504.656"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="520.953" y2="520.953"></line><line style="stroke:none;" x1="778.233" x2="1124.62" y1="537.25" y2="537.25"></line><line style="stroke:none;" x1="778.233" x2="778.233" y1="406.875" y2="537.25"></line><line style="stroke:none;" x1="1124.62" x2="1124.62" y1="406.875" y2="537.25"></line></g></g></svg></center><p></p>
+</div>
+<div class="tabbed-block">
+<p></p><center><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/CollectionContext.png" data-desc-position="bottom"><img alt="CollectionContextPNG" src="../../img/CollectionContext.png"></a></center><p></p>
+</div>
+</div>
+</div>
+<center>Operated by Collection Services</center>
+<div style="font-size: small; font-style: italic;">
+02/12/2026 @ 02:12
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/@mwz/techdocs-mkdocs-svg-viewer@0.3.0/dist/svg-viewer.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

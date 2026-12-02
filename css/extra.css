@@ -1,3 +1,12 @@
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #5c2857;
+  --md-primary-fg-color--light: #975984;
+  --md-primary-fg-color--dark: #401b3c;
+  --md-accent-fg-color: #b13f23;
+  --md-accent-fg-color--transparent: #b13f231a;
+  --md-typeset-a-color: var(--md-primary-fg-color--light);
+}
+
 g.link {
   cursor: default;
 }
@@ -5,10 +14,10 @@ g.link {
 g.link:hover {
   > :is(line, path, polygon):not(.link-hit) {
     stroke-width: 7 !important;
-    stroke: red !important;
+    stroke: var(--md-accent-fg-color) !important;
   }
   > text {
-    fill: red !important;
+    fill: var(--md-accent-fg-color) !important;
   }
 }
 
