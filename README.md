@@ -126,6 +126,19 @@ Missing features:
      techdocs-cli serve --no-docker -v
      ```
 
+### Embed a diagram in a workspace guide/docs
+
+In a Markdown guide loaded by `!docs`, put the view key after `embed:` in an
+image reference. The [parcel locker landscape view](example/workspace.dsl#L76)
+has the key `LockerNetwork`.
+
+```markdown
+![Locker network](embed:LockerNetwork)
+```
+
+The generator turns this reference into SVG and PNG tabs, as in the
+[delivery guide](example/workspace-docs/01-from-deposit-to-collection.md).
+
 ### Snapshots
 
 Snapshots are unreleased builds published from `main` to
