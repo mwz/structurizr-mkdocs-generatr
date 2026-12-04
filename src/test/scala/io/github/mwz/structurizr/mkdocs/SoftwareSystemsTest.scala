@@ -210,6 +210,13 @@ class SoftwareSystemsTest extends FunSuite:
         |""".stripMargin.stripSuffix("\n")
     )
 
+  test("omit the Others heading when every system belongs to a group"):
+    val (workspace, systems) = createWorkspace(List(TestSystem("billing", "Finance")))
+    assertEquals(
+      SoftwareSystems(systems, workspace.getViews(), Set(), "/").summaryView(),
+      "# Software Systems\n\n## Finance\n- [billing](billing)"
+    )
+
   test("create basic section hierarchy"):
     val (workspace, systems) =
       createWorkspace(

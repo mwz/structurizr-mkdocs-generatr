@@ -141,8 +141,8 @@ object SoftwareSystems:
       val (groups, others) = tree().partition((_, t) => t.isInstanceOf[Group])
       val hasGroups = groups.nonEmpty
       val othersGroups =
-        if (!hasGroups) others
-        else TreeMap(("Others" -> Group("Others", others)))
+        if (hasGroups && others.nonEmpty) TreeMap("Others" -> Group("Others", others))
+        else others
 
       def indent(level: Int): String =
         if (hasGroups) "  " * math.max(0, level - 1)
