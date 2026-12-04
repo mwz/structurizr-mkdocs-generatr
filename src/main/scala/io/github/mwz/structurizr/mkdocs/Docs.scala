@@ -23,20 +23,34 @@ trait Docs:
   def sections(): Seq[Section]
 
 object Docs:
+  private val frontMatter = """(?ms)\A---[ \t]*\R.*?^(?:---|\.\.\.)[ \t]*(?:\R|\z)""".r
+  private val heading = """ {0,3}#{1,6}([ \t]+.*)""".r
+  private val fence = """ {0,3}(`{3,}|~{3,})(.*)""".r
+
+  private def sectionTitle(content: String): Option[String] =
+    val lines = frontMatter.replaceFirstIn(content, "").linesIterator
+    lines
+      .flatMap {
+        case fence(open, _) =>
+          // A closing fence uses the same character and is at least as long as the opening fence.
+          val _ = lines.find {
+            case fence(close, rest) => close.startsWith(open) && rest.isBlank
+            case _                  => false
+          }
+          None
+        case heading(text) => Some(text.replaceFirst("""[ \t]+#+[ \t]*$""", "").trim).filter(_.nonEmpty)
+        case _             => None
+      }
+      .nextOption()
+
   def apply(ssections: Seq[SSection]) = new Docs:
     def sections(): Seq[Section] =
       val sections: Seq[Section] =
         ssections.zipWithIndex.map { case (section, i) =>
           // make the first section the index
           val filename: String = if i == 0 then "index.md" else s"docs/${section.getFilename()}"
-          val title: Option[String] =
-            section
-              .getContent()
-              .stripLeading()
-              .linesIterator
-              .find(_.nonEmpty)
-              .map(_.replaceAll("#+", "").trim())
-          Section(title, resolveEmbedded(section.getContent()), filename)
+          val content = section.getContent()
+          Section(sectionTitle(content), resolveEmbedded(content), filename)
         }
 
       // generate empty index if no docs are present
