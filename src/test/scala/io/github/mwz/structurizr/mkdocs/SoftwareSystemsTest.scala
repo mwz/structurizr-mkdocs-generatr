@@ -245,6 +245,22 @@ class SoftwareSystemsTest extends FunSuite:
       )
     )
 
+  test("render declared component views before attached images on the same page"):
+    val workspace = new SWorkspace("Parcels", "")
+    val collection = workspace.getModel().addSoftwareSystem("Collection")
+    val api = collection.addContainer("API")
+    val views = workspace.getViews()
+    val image = views.createImageView(api, "ApiOverview")
+    image.setContent("https://example.org/overview.svg")
+    val _ = views.createComponentView(api, "CollectionComponents")
+
+    val hierarchy = SoftwareSystems(Seq(collection), views, Set.empty, "/").sectionHierarchy()
+    val componentPages = hierarchy match
+      case SectionGroup(_, Seq(SectionGroup(_, pages))) =>
+        pages.collect { case Section(Some("Component views"), md, _) => md }
+      case other => fail(s"Expected a single software system in the hierarchy, got $other")
+    assertEquals(componentPages, Seq(markdown.imgTabs("CollectionComponents") + markdown.imageView(image)))
+
   test("test elements of a given type are members of a Software System"):
     val (_, List(system1, system2, system3, _)) =
       createWorkspace(

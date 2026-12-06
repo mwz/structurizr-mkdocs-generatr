@@ -20,6 +20,7 @@ import com.structurizr.model.Container
 import com.structurizr.model.Element
 import com.structurizr.model.Relationship
 import com.structurizr.model.SoftwareSystem
+import com.structurizr.view.ComponentView
 import com.structurizr.view.ImageView
 import com.structurizr.view.ModelView
 import com.structurizr.view.ViewSet
@@ -49,6 +50,8 @@ trait SoftwareSystems:
   def sectionHierarchy(): SectionHierarchy
 
 object SoftwareSystems:
+  private[mkdocs] type PageView = ModelView | ImageView
+
   def apply(
       systems: Seq[SoftwareSystem],
       views: ViewSet,
@@ -187,14 +190,7 @@ object SoftwareSystems:
         tree match
           case System(_, system @ given SoftwareSystem) =>
             val name = system.getName()
-            val sections: Seq[Section] =
-              Seq.empty ++
-                context() ++
-                container() ++
-                component() ++
-                dynamic() ++
-                deployment() ++
-                dependencies()
+            val sections: Seq[Section] = systemSections
 
             val default =
               Section(Some(name), "", s"software-systems/${normaliseName(name)}.md")
@@ -238,53 +234,26 @@ object SoftwareSystems:
 
       Section(Some("About"), content, s"software-systems/${fileName}.md")
 
-    def context()(using system: SoftwareSystem, views: ViewSet): Option[Section] =
-      val contextViews = views.getSystemContextViews().asScala.toSeq
-      sectionFromViews("Context views", contextViews)
+    def systemSections(using system: SoftwareSystem, views: ViewSet): Seq[Section] =
+      Seq(
+        sectionFromViews("Context views", system.contextViews),
+        sectionFromViews("Container views", system.containerViews),
+        sectionFromViews("Component views", system.componentViews),
+        sectionFromViews("Dynamic views", system.dynamicViews),
+        sectionFromViews("Deployment views", system.deploymentViews),
+        dependencies()
+      ).flatten
 
-    def container()(using system: SoftwareSystem, views: ViewSet): Option[Section] =
-      val containerViews = views.getContainerViews().asScala.toSeq
-      val imgViews =
-        views
-          .getImageViews()
-          .asScala
-          .toSeq
-          .filter(i => isSystemMemberOfType[SoftwareSystem](i.getElement()))
-      sectionFromViews("Container views", containerViews, imgViews)
-
-    def component()(using system: SoftwareSystem, views: ViewSet): Option[Section] =
-      val componentViews = views.getComponentViews().asScala.toSeq
-      val imgViews =
-        views
-          .getImageViews()
-          .asScala
-          .toSeq
-          .filter(i => isSystemMemberOfType[Container](i.getElement()))
-      sectionFromViews("Component views", componentViews, imgViews)
-
-    def dynamic()(using system: SoftwareSystem, views: ViewSet): Option[Section] =
-      val dynamicViews = views.getDynamicViews().asScala.toSeq
-      sectionFromViews("Dynamic views", dynamicViews)
-
-    def deployment()(using system: SoftwareSystem, views: ViewSet): Option[Section] =
-      val deploymentViews = views.getDeploymentViews().asScala.toSeq
-      sectionFromViews("Deployment views", deploymentViews)
-
-    def sectionFromViews(using system: SoftwareSystem)(
-        name: String,
-        modelViews: Seq[ModelView],
-        imageViews: Seq[ImageView] = Seq.empty
-    ): Option[Section] =
-      val views: Seq[ModelView] = modelViews.filter(_.getSoftwareSystemId() == system.getId())
-      val baseName = normaliseName(system.getName())
-      val fileName = s"software-systems/${baseName}-${normaliseName(name)}.md"
-      val md: String = views.foldLeft("") { (s, view) =>
-        s + imgTabs(view.getKey(), view.getTitle().toOption, view.getDescription().toOption)
+    def sectionFromViews(name: String, views: Iterator[PageView])(using system: SoftwareSystem): Option[Section] =
+      Option.when(views.hasNext) {
+        val baseName = normaliseName(system.getName())
+        val fileName = s"software-systems/${baseName}-${normaliseName(name)}.md"
+        val md: String = views.map {
+          case v: ModelView => imgTabs(v.getKey(), v.getTitle().toOption, v.getDescription().toOption)
+          case v: ImageView => imageView(v)
+        }.mkString
+        Section(Some(name), md, fileName)
       }
-      val imgMd = imageViews.foldLeft("") { _ + imageView(_) }
-      Option(md + imgMd)
-        .filter(_.nonEmpty)
-        .map(md => Section(Some(name), md, fileName))
 
     def dependencies()(using system: SoftwareSystem, relationships: Set[Relationship]): Option[Section] =
       val inbound: Set[Relationship] =
@@ -337,6 +306,36 @@ object SoftwareSystems:
       combined.map { md =>
         Section(Some("Dependencies"), md, s"software-systems/${normaliseName(system.getName())}-dependencies.md")
       }
+
+  extension (system: SoftwareSystem)(using views: ViewSet)
+    private def modelViews(select: ViewSet => java.util.Collection[? <: ModelView]): Iterator[ModelView] =
+      select(views).asScala.iterator.filter(_.getSoftwareSystemId() == system.getId())
+
+    private[mkdocs] def contextViews: Iterator[ModelView] =
+      modelViews(_.getSystemContextViews())
+
+    private[mkdocs] def containerViews: Iterator[PageView] =
+      modelViews(_.getContainerViews()) ++ views.getImageViews().asScala.iterator.filter(_.getElement() == system)
+
+    private def dynamicViews: Iterator[ModelView] =
+      modelViews(_.getDynamicViews())
+
+    private def deploymentViews: Iterator[ModelView] =
+      modelViews(_.getDeploymentViews())
+
+  extension (scope: SoftwareSystem | Container)(using views: ViewSet)
+    private[mkdocs] def componentViews: Iterator[PageView] =
+      def scopeContainsView(view: ComponentView | ImageView): Boolean =
+        val owner: Element = view match
+          case component: ComponentView => component.getContainer()
+          case image: ImageView         => image.getElement()
+        scope match
+          case system: SoftwareSystem => isSystemMemberOfType[Container](using system)(owner)
+          case container: Container   => owner == container
+
+      val candidates: Iterator[ComponentView | ImageView] =
+        views.getComponentViews().asScala.iterator ++ views.getImageViews().asScala.iterator
+      candidates.filter(scopeContainsView)
 
   // Check if an Element is of a given type and a member of the given Software System.
   @tailrec
