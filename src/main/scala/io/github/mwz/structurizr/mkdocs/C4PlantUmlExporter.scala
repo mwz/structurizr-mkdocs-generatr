@@ -23,8 +23,11 @@ import com.structurizr.model.Container
 import com.structurizr.model.Element
 import com.structurizr.model.SoftwareSystem
 import com.structurizr.view.ModelView
+import com.structurizr.view.ViewSet
 
-import scala.jdk.CollectionConverters.*
+import SoftwareSystems.componentViews
+import SoftwareSystems.containerViews
+import SoftwareSystems.contextViews
 
 trait CustomC4PlantUMLExporter extends C4PlantUMLExporter
 
@@ -34,6 +37,7 @@ object CustomC4PlantUMLExporter:
       workspace: SWorkspace,
       defaultLayout: PlantUmlLayout = PlantUmlLayout.Dot
   ): CustomC4PlantUMLExporter = new CustomC4PlantUMLExporter():
+    private given ViewSet = workspace.getViews()
     val tmpUrl: String = "https://temp-url/"
 
     override def writeIncludes(view: ModelView, writer: IndentingWriter): Unit =
@@ -61,69 +65,39 @@ object CustomC4PlantUMLExporter:
         case _ =>
           super.writeElement(view, element, writer)
 
-    def hasContainerViews(system: SoftwareSystem): Boolean =
-      workspace
-        .getViews()
-        .getContainerViews()
-        .asScala
-        .exists(_.getSoftwareSystemId() == system.getId())
-
-    def hasContextViews(system: SoftwareSystem): Boolean =
-      workspace
-        .getViews()
-        .getSystemContextViews()
-        .asScala
-        .exists(_.getSoftwareSystemId() == system.getId())
-
-    def hasComponentViews(container: Container): Boolean =
-      workspace
-        .getViews()
-        .getComponentViews()
-        .asScala
-        .exists(_.getContainerId() == container.getId())
-
     // Write Software System element
     def write(view: ModelView, system: SoftwareSystem, writer: IndentingWriter): Unit =
-      val viewSystem: Option[SoftwareSystem] = Option(view.getSoftwareSystem())
+      val url = baseUrl(system)
+      val target: Option[String] = Option(view.getSoftwareSystem()) match
+        // this view is for the same system
+        // Link to Container views if the system has a container diagram or an attached image.
+        // Otherwise, leave the element's own URL in place.
+        case Some(`system`) => Option.when(system.containerViews.nonEmpty)(s"${url}-container-views")
+        // in case of other system, link to the context views or the about page
+        case _ if system.contextViews.nonEmpty => Some(s"${url}-context-views")
+        // Otherwise, use the base url - navigate to the about page
+        case _ => Some(url)
 
-      val url =
-        val url: String = baseUrl(system)
-        viewSystem match
-          // this view is for the same system
-          case Some(viewSystem) if viewSystem == system =>
-            // link to container views if it has any, otherwise don't link
-            if (hasContainerViews(system)) Some(s"${url}-container-views")
-            else None
-          case _ =>
-            // in case of other system, link to the context views or the about page
-            if (hasContextViews(system))
-              Some(s"${url}-context-views")
-            // Otherwise, use the base url - navigate to the about page
-            else Some(url)
-
-      url.fold(super.writeElement(view, system, writer))(writeWithUrl(view, system, writer, _))
+      target.fold(super.writeElement(view, system, writer))(writeWithUrl(view, system, writer, _))
 
     // Write Container element
     def write(view: ModelView, container: Container, writer: IndentingWriter): Unit =
       val parentSystem = container.getSoftwareSystem()
       def targetUrl(baseUrl: String): Option[String] =
-        Option(view.getSoftwareSystem().getContainerWithId(container.getId())) match
+        Option(view.getSoftwareSystem()) match
           // parent system of this container is the same as this view's system
-          case Some(_) =>
-            // same system & has component views - component
-            if (hasComponentViews(container)) Some(s"${baseUrl}-component-views")
-            // same system - don't link
-            else None
-          case None =>
-            // different system - link to the container views if has container views
-            if (hasContainerViews(parentSystem)) Some(s"${baseUrl}-container-views")
-            // link to the system context views if has context views
-            else if (hasContextViews(parentSystem)) Some(s"${baseUrl}-context-views")
-            // Otherwise, use the base url - navigate to the about page
-            else Some(baseUrl)
+          // Link to Component views if this container has a component diagram or an attached image.
+          // Otherwise, leave the element's own URL in place.
+          case Some(`parentSystem`) => Option.when(container.componentViews.nonEmpty)(s"${baseUrl}-component-views")
+          // For a different system, prefer its Container views page, including one created by an attached image.
+          case _ if parentSystem.containerViews.nonEmpty => Some(s"${baseUrl}-container-views")
+          // link to the system context views if has context views
+          case _ if parentSystem.contextViews.nonEmpty => Some(s"${baseUrl}-context-views")
+          // Otherwise, use the base url - navigate to the about page
+          case _ => Some(baseUrl)
 
       val url = for
-        containerSystem <- Option(container.getSoftwareSystem())
+        containerSystem <- Option(parentSystem)
         system          <- Option(workspace.getModel().getSoftwareSystemWithId(containerSystem.getId()))
         url             <- targetUrl(baseUrl(system))
       yield url
