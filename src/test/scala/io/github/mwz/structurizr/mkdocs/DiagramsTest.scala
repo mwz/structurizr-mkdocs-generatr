@@ -16,6 +16,7 @@
 
 package io.github.mwz.structurizr.mkdocs
 
+import cats.effect.Clock
 import cats.effect.IO
 import cats.syntax.foldable.*
 import com.structurizr.Workspace as SWorkspace
@@ -46,6 +47,50 @@ class DiagramsTest extends CatsEffectSuite:
       val _ = views.createDynamicView(key).add(relationship)
     }
     workspace
+
+  test("link diagram elements to pages containing only their attached images"):
+    Files[IO].tempDirectory.use { project =>
+      val config = Config(CommandLineArgs(path = project.toNioPath))
+      val workspace = new SWorkspace("Parcels", "")
+      val locker = workspace.getModel().addSoftwareSystem("Locker")
+      val display = locker.addContainer("Display")
+      val collection = workspace.getModel().addSoftwareSystem("Collection")
+      val api = collection.addContainer("API")
+      val _ = collection.addContainer("Worker")
+      val views = workspace.getViews()
+      views.createSystemContextView(locker, "Context").addAllElements()
+      val containers = views.createContainerView(collection, "Containers")
+      containers.addAllContainers()
+      containers.add(display)
+      views.createImageView(locker, "LockerDisplay").setContent("https://example.org/display.svg")
+      views.createImageView(api, "ParcelStates").setContent("https://example.org/states.svg")
+
+      val sections = SoftwareSystems(Seq(locker, collection), views, Set.empty, "/").sectionHierarchy()
+      val docs = config.path.docsPath.fs2Path
+      def read(path: Path): IO[String] = Files[IO].readUtf8(path).compile.string
+      def target(svg: NodeSeq, name: String): Option[String] =
+        val entity = (svg \\ "g")
+          .find { g =>
+            (g \ "@class").text == "entity" && (g \\ "text").exists(_.text == name)
+          }
+          .getOrElse(fail(s"Missing diagram element: $name"))
+        (entity \\ "a" \ "@href").headOption.map(_.text)
+
+      for
+        _              <- MkDocs(config.path, Clock[IO]).writeSectionHierarchy(Stream.emit(sections))
+        _              <- Diagrams(workspace, config).exportAll()
+        lockerPage     <- read(docs / "software-systems" / "locker-container-views.md")
+        collectionPage <- read(docs / "software-systems" / "collection-component-views.md")
+        contextSvg     <- read(docs / "img" / "Context.svg").map(XML.loadString)
+        containersSvg  <- read(docs / "img" / "Containers.svg").map(XML.loadString)
+      yield
+        assert(lockerPage.contains("https://example.org/display.svg"))
+        assert(collectionPage.contains("https://example.org/states.svg"))
+        assertEquals(target(contextSvg, "Locker"), Some("../../software-systems/locker-container-views/"))
+        assertEquals(target(containersSvg, "API"), Some("../../software-systems/collection-component-views/"))
+        assertEquals(target(containersSvg, "Worker"), None)
+        assertEquals(target(containersSvg, "Display"), Some("../../software-systems/locker-container-views/"))
+    }
 
   test("select layout per view, reuse grouped ELK images and honour PlantUML includes"):
     Files[IO].tempDirectory.use { project =>
