@@ -9,19 +9,19 @@ ThisBuild / versionScheme := Some("semver-spec")
 // Open-source / POM metadata
 ThisBuild / organizationName := "Michael Wizner"
 ThisBuild / startYear := Some(2024)
-ThisBuild / homepage := Some(url("https://github.com/mwz/structurizr-mkdocs-generatr"))
-ThisBuild / licenses := Seq("Apache-2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0.txt"))
+ThisBuild / homepage := Some(uri("https://github.com/mwz/structurizr-mkdocs-generatr"))
+ThisBuild / licenses := Seq("Apache-2.0" -> uri("https://www.apache.org/licenses/LICENSE-2.0.txt"))
 ThisBuild / description :=
   "Static MkDocs site generator for C4 architecture model documentation created with Structurizr DSL"
 ThisBuild / scmInfo := Some(
   ScmInfo(
-    url("https://github.com/mwz/structurizr-mkdocs-generatr"),
+    uri("https://github.com/mwz/structurizr-mkdocs-generatr"),
     "scm:git:https://github.com/mwz/structurizr-mkdocs-generatr.git",
     "scm:git:git@github.com:mwz/structurizr-mkdocs-generatr.git"
   )
 )
 ThisBuild / developers := List(
-  Developer("mwz", "Michael Wizner", "mwz@users.noreply.github.com", url("https://github.com/mwz"))
+  Developer("mwz", "Michael Wizner", "mwz@users.noreply.github.com", uri("https://github.com/mwz"))
 )
 // Fixed end year keeps headerCheckAll stable; bump it (and NOTICE) yearly, then run `sbt headerCreateAll`
 ThisBuild / headerEndYear := Some(2026)
@@ -54,10 +54,13 @@ lazy val root = (project in file("."))
         destination
       }
     }.taskValue,
-    Compile / packageDoc / mappings ++= Seq(
-      (baseDirectory.value / "LICENSE") -> "META-INF/LICENSE",
-      (baseDirectory.value / "NOTICE") -> "META-INF/NOTICE"
-    ),
+    Compile / packageDoc / mappings ++= {
+      val projectDirectory = baseDirectory.value
+      val converter = fileConverter.value
+      Seq("LICENSE", "NOTICE").map { name =>
+        converter.toVirtualFile((projectDirectory / name).toPath) -> s"META-INF/$name"
+      }
+    },
     assembly / assemblyMergeStrategy := {
       case PathList(ps @ _*) if Assembly.isReadme(ps.last) || Assembly.isLicenseFile(ps.last) =>
         MergeStrategy.rename
@@ -81,7 +84,11 @@ lazy val root = (project in file("."))
         val oldStrategy = (ThisBuild / assemblyMergeStrategy).value
         oldStrategy(x)
     },
+    // A fresh coverage runtime records measurements again after clean on a reused sbt server.
+    Test / fork := coverageEnabled.value,
     Compile / run / fork := true,
+    // assembly needs the class directories on its runtime classpath to avoid a cycle through packageBin.
+    exportJars := false,
     Compile / packageBin := assembly.value,
     javacOptions ++= Seq("-source", "21", "-target", "21"),
     libraryDependencies ++= Seq(
@@ -94,9 +101,9 @@ lazy val root = (project in file("."))
       "org.typelevel"              %% "toolkit"            % "0.2.0",
       "org.gnieh"                  %% "fs2-data-xml-scala" % "1.15.0",
       "com.structurizr"             % "structurizr-core"   % "6.2.4",
-      "com.structurizr"             % "structurizr-dsl"    % "6.2.4" exclude ("com.google.guava", "guava"),
+      ("com.structurizr"            % "structurizr-dsl"    % "6.2.4").exclude("com.google.guava" % "guava"),
       "com.structurizr"             % "structurizr-export" % "6.2.4",
-      "net.sourceforge.plantuml"    % "plantuml-mit"       % "1.2026.10" exclude ("com.google.guava", "guava"),
+      ("net.sourceforge.plantuml"   % "plantuml-mit"       % "1.2026.10").exclude("com.google.guava" % "guava"),
       // The MIT distribution omits the ELK runtime.
       "org.eclipse.elk"     % "org.eclipse.elk.core"        % "0.12.2" % Runtime,
       "org.eclipse.elk"     % "org.eclipse.elk.alg.layered" % "0.12.2" % Runtime,

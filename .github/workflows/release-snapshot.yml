@@ -26,7 +26,7 @@ jobs:
         with:
           java-version: "temurin:21"
       - name: Test
-        run: sbt test
+        run: sbt "test; shutdown"
       # Publishes a -SNAPSHOT to the Central Portal snapshots repository
       # (snapshots must be enabled for the io.github.mwz namespace)
       - name: Release snapshot
@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           shopt -s nullglob
-          poms=(target/structurizr-mkdocs-generatr-*-SNAPSHOT.pom)
+          poms=(target/out/jvm/u/structurizr-mkdocs-generatr/structurizr-mkdocs-generatr-*-SNAPSHOT.pom)
 
           # sbt-ci-release skips snapshots when main points at a release tag.
           if (( ${#poms[@]} == 0 )); then
@@ -72,7 +72,8 @@ jobs:
             exit 0
           fi
 
-          version=${poms[0]#target/structurizr-mkdocs-generatr-}
+          version=${poms[0]##*/}
+          version=${version#structurizr-mkdocs-generatr-}
           version=${version%.pom}
           mkdir -p target/snapshot-badge
           jq --null-input --arg version "$version" \
