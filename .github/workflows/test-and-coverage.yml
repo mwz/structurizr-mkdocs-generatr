@@ -32,12 +32,12 @@ jobs:
         with:
           java-version: "temurin:21"
       - name: Run tests and generate coverage report
-        run: sbt clean coverage test coverageReport
+        run: sbt "clean; coverage; test; coverageReport; coverageOff"
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
-          files: target/scoverage-report/scoverage.xml
+          files: target/out/jvm/u/structurizr-mkdocs-generatr/scoverage-report/scoverage.xml
           disable_search: true
           fail_ci_if_error: true
       - name: Scalafmt
