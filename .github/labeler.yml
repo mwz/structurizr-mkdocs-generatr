@@ -1,0 +1,22 @@
+enhancement:
+  - head-branch: "^feat/"
+
+bug:
+  - head-branch: "^fix/"
+
+documentation:
+  - head-branch: "^docs/"
+
+ci:
+  - head-branch: "^ci/"
+
+dependencies:
+  - head-branch: ["^update/", "^dependabot/"]
+
+# Scala Steward updates sbt and its plugins under project/. The root build
+# also declares two test dependencies, which aren't shipped with the generator.
+runtime-dependency:
+  - all:
+      - head-branch: "^update/(?!munit-|toolkit-test-)"
+      - changed-files:
+          - any-glob-to-any-file: "build.sbt"
