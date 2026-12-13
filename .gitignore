@@ -5,6 +5,8 @@ example/site/
 example/mkdocs.yml
 .*.generatr-cache/
 .*.generatr-state.json
+.*.generatr-pages.json
+.generatr-pages/
 *.jar
 
 # sbt
