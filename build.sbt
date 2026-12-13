@@ -62,6 +62,9 @@ lazy val root = (project in file("."))
       }
     },
     assembly / assemblyMergeStrategy := {
+      // sbt-scoverage writes reports and measurements into the class directory on sbt 2.
+      case PathList("coverage-report" | "scoverage-data" | "scoverage-report", _*) =>
+        MergeStrategy.discard
       case PathList(ps @ _*) if Assembly.isReadme(ps.last) || Assembly.isLicenseFile(ps.last) =>
         MergeStrategy.rename
       case x

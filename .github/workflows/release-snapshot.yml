@@ -72,8 +72,7 @@ jobs:
             exit 0
           fi
 
-          version=${poms[0]##*/}
-          version=${version#structurizr-mkdocs-generatr-}
+          version=${poms[0]##*/structurizr-mkdocs-generatr-}
           version=${version%.pom}
           mkdir -p target/snapshot-badge
           jq --null-input --arg version "$version" \

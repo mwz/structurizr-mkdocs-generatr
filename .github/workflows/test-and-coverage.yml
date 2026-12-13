@@ -37,7 +37,7 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
-          files: target/out/jvm/u/structurizr-mkdocs-generatr/scoverage-report/scoverage.xml
+          files: target/out/jvm/u/structurizr-mkdocs-generatr/classes/scoverage-report/scoverage.xml
           disable_search: true
           fail_ci_if_error: true
       - name: Scalafmt
