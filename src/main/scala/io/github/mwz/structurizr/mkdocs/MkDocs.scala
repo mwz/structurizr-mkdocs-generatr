@@ -27,6 +27,7 @@ import io.circe.syntax.*
 import io.circe.yaml.v12.Printer
 import io.circe.yaml.v12.parser
 
+import java.io.IOException
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -52,15 +53,22 @@ object MkDocs:
       case s: Section =>
         s.title.fold(s.filename.asJson)(title => JsonObject(title -> s.filename.asJson).asJson)
 
-  def apply(conf: PathConfig, clock: Clock[IO]) = new MkDocs:
-    def flatten(sections: Stream[IO, SectionHierarchy]): Stream[IO, Section] =
-      sections.flatMap {
-        case SectionGroup(_, sections) =>
-          Stream.emits(sections).covary[IO].through(flatten)
-        case s: Section =>
-          Stream.emit(s)
-      }
+  private def flatten(sections: Stream[IO, SectionHierarchy]): Stream[IO, Section] =
+    sections.flatMap {
+      case SectionGroup(_, children) => flatten(Stream.emits(children))
+      case s: Section                => Stream.emit(s)
+    }
 
+  // A generated page can have the same slug as another system (e.g. "Store ADR 1").
+  // Check before writing either the pages or the navigation.
+  private[mkdocs] def checkFilenames(sections: Stream[IO, SectionHierarchy]): IO[Unit] =
+    flatten(sections).map(_.filename).compile.toList.flatMap { names =>
+      names.groupBy(identity).collectFirst { case (name, paths) if paths.sizeIs > 1 => name } match
+        case Some(name) => IO.raiseError(new IOException(s"Multiple sections generate the same page: $name"))
+        case None       => IO.unit
+    }
+
+  def apply(conf: PathConfig, clock: Clock[IO]) = new MkDocs:
     def writeSectionHierarchy(sectionHierarchy: Stream[IO, SectionHierarchy]): IO[Unit] =
       writeSections(flatten(sectionHierarchy))
 

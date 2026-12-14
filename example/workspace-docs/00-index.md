@@ -14,5 +14,9 @@ starts at the same locker after the door closes. Follow the deposit reference
 from the cabinet to the text provider to find out where delivery stopped.
 
 The [dynamic views](software-systems/parcel-collection-dynamic-views.md) show
-the messages in order. Follow the numbered arrows for a successful deposit,
-then read the retry sequence from top to bottom to see why it sends no second text.
+the messages in order. Follow the numbered arrows for a successful deposit, then
+read the retry sequence from top to bottom to see why it sends no second text.
+
+The [decision log](software-systems/parcel-collection-adrs.md) explains why
+Parcel Collection moved text delivery out of the API and into a background
+worker.

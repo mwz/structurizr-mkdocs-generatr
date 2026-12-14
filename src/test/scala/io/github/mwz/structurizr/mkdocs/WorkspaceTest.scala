@@ -16,6 +16,9 @@
 
 package io.github.mwz.structurizr.mkdocs
 
+import cats.effect.IO
+import fs2.Stream
+import fs2.io.file.Files
 import munit.CatsEffectSuite
 
 import java.nio.file.Path
@@ -39,3 +42,42 @@ class WorkspaceTest extends CatsEffectSuite:
 
     val systems = workspace.map(_.getModel().getSoftwareSystems().asScala.toSet.map(_.getName()))
     assertIO(systems, expectedSystems)
+
+  test("report ADR images skipped by the Structurizr importer even when the file exists"):
+    val dsl =
+      """workspace {
+        |    model {
+        |        softwareSystem "Store" {
+        |            !adrs decisions
+        |        }
+        |    }
+        |}""".stripMargin
+    // A plain reference to the same file would cause Structurizr to import it for both spellings.
+    val decision =
+      """# 1. Display
+        |
+        |![Plain](figures/plain.svg)
+        |
+        |![Relative](./figures/relative.svg)""".stripMargin
+    val svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>"""
+    Files[IO].tempDirectory.use { root =>
+      def write(path: String, content: String): IO[Unit] =
+        Stream.emit(content).through(Files[IO].writeUtf8(root / path)).compile.drain
+
+      val conf = PathConfig(root.toNioPath, (root / "docs").toNioPath)
+      for
+        _         <- Files[IO].createDirectories(root / "decisions/figures")
+        _         <- write("workspace.dsl", dsl)
+        _         <- write("decisions/0001-display.md", decision)
+        _         <- write("decisions/figures/plain.svg", svg)
+        _         <- write("decisions/figures/relative.svg", svg)
+        workspace <- Workspace(conf).get()
+      yield
+        val system = workspace.getModel().getSoftwareSystemWithName("Store")
+        val adrs = Adrs(system.getName(), system.getDocumentation())
+        assertEquals(adrs.images.map(_.path), List("adrs/store/figures/plain.svg"))
+        assertEquals(
+          adrs.warnings,
+          List("Warning: Structurizr did not import image './figures/relative.svg' for ADR 1 of 'Store'.")
+        )
+    }

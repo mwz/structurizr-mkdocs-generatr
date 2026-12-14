@@ -19,10 +19,14 @@ package io.github.mwz.structurizr.mkdocs
 import cats.effect.IO
 import cats.effect.kernel.Clock
 import cats.effect.testkit.TestControl
+import com.structurizr.Workspace as SWorkspace
+import com.structurizr.model.SoftwareSystem
 import fs2.Stream
 import fs2.io.file.Files
+import fs2.io.file.Path
 import munit.CatsEffectSuite
 
+import java.io.IOException
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import scala.concurrent.duration.*
@@ -40,6 +44,38 @@ class MkDocsTest extends CatsEffectSuite:
   val tmpDir = ResourceTestLocalFixture("tmpDir", Files[IO].tempDirectory)
 
   override def munitFixtures = List(tmpDir)
+
+  test("reject an ADR filename that clashes with another system before writing pages or navigation"):
+    val workspace = new SWorkspace("Parcels", "")
+    val store = workspace.getModel().addSoftwareSystem("Store")
+    store.getDocumentation().addDecision(AdrsTest.decision("1", "Save receipts", "# Save receipts"))
+    val other = workspace.getModel().addSoftwareSystem("Store ADR 1")
+    checkCollision(workspace, Seq(store, other), "store-adr-1.md")
+
+  test("reject clashing system slugs before writing anything even without ADRs"):
+    val workspace = new SWorkspace("Parcels", "")
+    val collection = workspace.getModel().addSoftwareSystem("Parcel Collection")
+    val other = workspace.getModel().addSoftwareSystem("Parcel-Collection")
+    checkCollision(workspace, Seq(collection, other), "parcel-collection.md")
+
+  private def checkCollision(workspace: SWorkspace, entries: Seq[SoftwareSystem], filename: String): IO[Unit] =
+    val project: Path = tmpDir()
+    val config = Config(cli.CommandLineArgs(path = project.toNioPath))
+    val systems = SoftwareSystems(entries, workspace.getViews(), Set.empty, "/")
+    val run: IO[Unit] = Main.exec(
+      Docs(Seq.empty),
+      systems,
+      Assets(config.assets),
+      Diagrams(workspace, config),
+      MkDocs(config.path, Clock[IO]),
+      PostProcess(config.path)
+    )
+    for
+      error             <- interceptIO[IOException](run)
+      paths: List[Path] <- Files[IO].list(project).compile.toList
+    yield
+      assertEquals(error.getMessage, s"Multiple sections generate the same page: software-systems/$filename")
+      assertEquals(paths, Nil)
 
   test("write section hierarchy"):
     val basePath = tmpDir()
