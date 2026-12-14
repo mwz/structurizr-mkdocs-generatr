@@ -37,7 +37,9 @@ import markdown.imgTabs
 import markdown.escape
 
 sealed trait Tree
-case class System(groups: List[String], system: SoftwareSystem) extends Tree
+case class System(groups: List[String], system: SoftwareSystem) extends Tree:
+  private[mkdocs] lazy val adrs = Adrs(system.getName(), system.getDocumentation())
+
 case class Group(name: String, children: TreeMap[String, Tree]) extends Tree
 
 trait SoftwareSystems:
@@ -48,6 +50,13 @@ trait SoftwareSystems:
   def summaryView(): String
   def summarySection(): Section
   def sectionHierarchy(): SectionHierarchy
+
+  // Only publish attachments for systems that survived the group name clash check.
+  private[mkdocs] def adrs: Seq[Adrs] =
+    def collect(tree: Tree): Iterator[Adrs] = tree match
+      case system: System     => Iterator.single(system.adrs)
+      case Group(_, children) => children.valuesIterator.flatMap(collect)
+    tree().valuesIterator.flatMap(collect).toSeq
 
 object SoftwareSystems:
   private[mkdocs] type PageView = ModelView | ImageView
@@ -178,19 +187,13 @@ object SoftwareSystems:
     def summarySection(): Section =
       Section(Some("Software Systems - Summary"), summaryView(), "software-systems.md")
 
-    // TODO: Create Software System sections with the following views:
-    // - About:
-    //   - Documentation
-    //   - ADRs
-    // - Container views:
-    //   - Documentation
-    //   - ADRs
+    // TODO: Include system and container documentation and container ADRs.
     def sectionHierarchy(): SectionHierarchy =
       def convert(tree: Tree): SectionHierarchy =
         tree match
-          case System(_, system @ given SoftwareSystem) =>
+          case entry @ System(_, system @ given SoftwareSystem) =>
             val name = system.getName()
-            val sections: Seq[Section] = systemSections
+            val sections: Seq[SectionHierarchy] = systemSections(entry.adrs.sectionGroup)
 
             val default =
               Section(Some(name), "", s"software-systems/${normaliseName(name)}.md")
@@ -234,8 +237,11 @@ object SoftwareSystems:
 
       Section(Some("About"), content, s"software-systems/${fileName}.md")
 
-    def systemSections(using system: SoftwareSystem, views: ViewSet): Seq[Section] =
+    def systemSections(
+        adrs: Option[SectionGroup]
+    )(using system: SoftwareSystem, views: ViewSet): Seq[SectionHierarchy] =
       Seq(
+        adrs,
         sectionFromViews("Context views", system.contextViews),
         sectionFromViews("Container views", system.containerViews),
         sectionFromViews("Component views", system.componentViews),

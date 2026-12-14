@@ -23,6 +23,7 @@ import fs2.io.file.Files
 import fs2.io.file.Path
 import munit.CatsEffectSuite
 
+import java.io.IOException
 import java.nio.file.Files as NioFiles
 
 class AssetsTest extends CatsEffectSuite:
@@ -57,6 +58,37 @@ class AssetsTest extends CatsEffectSuite:
       copy *> Files[IO].walk(target).compile.toList,
       List(target)
     )
+
+  test("write decoded ADR images even without a static assets directory"):
+    val target: Path = tmpTargetDir()
+    val conf = AssetsPathConfig((tmpSourceDir() / "missing").toNioPath, target.toNioPath)
+    val image = Adrs.Attachment("adrs/collection/figures/display.png", "AQID")
+    val other = Adrs.Attachment("adrs/locker/figures/display.png", "BAUG")
+    Assets(conf, List(image, other)).copy() *>
+      assertIO(Files[IO].readAll(target / image.path).compile.toList, List[Byte](1, 2, 3)) *>
+      assertIO(Files[IO].readAll(target / other.path).compile.toList, List[Byte](4, 5, 6))
+
+  test("refuse escaping image names and preserve conflicting static assets"):
+    val source: Path = tmpSourceDir()
+    val target: Path = tmpTargetDir()
+    val conf = AssetsPathConfig(source.toNioPath, target.toNioPath)
+    val invalid = Adrs.Attachment("adrs/locker/../../unrelated.png", "AQID")
+    val image = Adrs.Attachment("adrs/locker/display.png", "AQID")
+    interceptIO[IOException](Assets(conf, List(invalid)).copy()) *>
+      Files[IO].createDirectories(source / "adrs/locker") *>
+      fs2.Stream.emit("original").through(Files[IO].writeUtf8(source / image.path)).compile.drain *>
+      interceptIO[IOException](Assets(conf, List(image)).copy()) *>
+      assertIO(Files[IO].readUtf8(target / image.path).compile.string, "original")
+
+  test("do not follow symbolic links when exporting ADR images"):
+    val source: Path = tmpSourceDir()
+    val target: Path = tmpTargetDir()
+    val conf = AssetsPathConfig(source.toNioPath, target.toNioPath)
+    val image = Adrs.Attachment("adrs/locker/display.png", "AQID")
+    Files[IO].createDirectories(target / "adrs") *>
+      Files[IO].createSymbolicLink(target / "adrs/locker", source) *>
+      interceptIO[IOException](Assets(conf, List(image)).copy()) *>
+      assertIO(Files[IO].exists(source / "display.png"), false)
 
   test("copy files recursively and overwrite files"):
     val source = tmpSourceDir()

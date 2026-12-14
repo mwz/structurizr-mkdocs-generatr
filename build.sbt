@@ -93,6 +93,7 @@ lazy val root = (project in file("."))
       "org.typelevel"              %% "mouse"              % "1.4.0",
       "org.typelevel"              %% "toolkit"            % "0.2.0",
       "org.gnieh"                  %% "fs2-data-xml-scala" % "1.15.0",
+      "com.vladsch.flexmark"        % "flexmark"           % "0.64.8",
       "com.structurizr"             % "structurizr-core"   % "6.2.4",
       "com.structurizr"             % "structurizr-dsl"    % "6.2.4" exclude ("com.google.guava", "guava"),
       "com.structurizr"             % "structurizr-export" % "6.2.4",

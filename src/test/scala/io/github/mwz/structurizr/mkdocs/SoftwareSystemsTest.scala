@@ -17,9 +17,11 @@
 package io.github.mwz.structurizr.mkdocs
 
 import com.structurizr.Workspace as SWorkspace
+import com.structurizr.documentation.Image
 import com.structurizr.model.Component
 import com.structurizr.model.Container
 import com.structurizr.model.SoftwareSystem
+import com.structurizr.view.ViewSet
 import munit.FunSuite
 
 import scala.collection.immutable.TreeMap
@@ -134,13 +136,15 @@ class SoftwareSystemsTest extends FunSuite:
     // collide on the same TreeMap key. buildTree resolves this deterministically:
     // the group wins (right operand of `++`), so the colliding ungrouped system
     // is dropped.
-    val (_, systems @ List(_, child)) =
+    val (_, systems @ List(dropped, child)) =
       createWorkspace(
         List(
           TestSystem("clash"),
           TestSystem("child", "clash")
         )
       )
+    dropped.getDocumentation().addDecision(AdrsTest.decision("1", "Hidden", "![Hidden](hidden.png)"))
+    dropped.getDocumentation().addImage(Image("hidden.png", "image/png", "AQID"))
     val softwareSystems = SoftwareSystems(systems, null, Set(), "/")
     assertEquals(
       softwareSystems.tree(),
@@ -155,6 +159,7 @@ class SoftwareSystemsTest extends FunSuite:
     )
     // the dropped software system is surfaced for logging
     assertEquals(softwareSystems.nameClashes(), Set("clash"))
+    assertEquals(softwareSystems.adrs.flatMap(_.images), Seq.empty)
 
   test("pretty print"):
     val (workspace, systems) =
@@ -244,6 +249,40 @@ class SoftwareSystemsTest extends FunSuite:
         )
       )
     )
+
+  test("scope ADRs to each software system and place them after About even without any views"):
+    val workspace = new SWorkspace("Parcels", "")
+    val collection = workspace.getModel().addSoftwareSystem("Collection")
+    val locker = workspace.getModel().addSoftwareSystem("Locker")
+    val carrier = workspace.getModel().addSoftwareSystem("Carrier")
+    workspace.getDocumentation().addDecision(AdrsTest.decision("1", "Global", "# Global"))
+    carrier.addContainer("API").getDocumentation().addDecision(AdrsTest.decision("1", "API", "# API"))
+    collection.getDocumentation().addDecision(AdrsTest.decision("1", "Queue", "# Queue"))
+    locker.getDocumentation().addDecision(AdrsTest.decision("1", "Retry", "# Retry"))
+    val views: ViewSet = workspace.getViews()
+    val _ = views.createSystemContextView(collection, "CollectionContext")
+    val hierarchy: SectionHierarchy =
+      SoftwareSystems(Seq(locker, carrier, collection), views, Set.empty, "/").sectionHierarchy()
+
+    hierarchy match
+      case SectionGroup(
+            _,
+            Seq(
+              Section(Some("Carrier"), "", _),
+              SectionGroup(
+                Some("Collection"),
+                Seq(
+                  Section(Some("About"), _, _),
+                  SectionGroup(Some("ADRs"), collectionPages),
+                  Section(Some("Context views"), _, _)
+                )
+              ),
+              SectionGroup(Some("Locker"), Seq(Section(Some("About"), _, _), SectionGroup(Some("ADRs"), lockerPages)))
+            )
+          ) =>
+        assertEquals(collectionPages.last, Section(Some("1. Queue"), "# Queue", "software-systems/collection-adr-1.md"))
+        assertEquals(lockerPages.last, Section(Some("1. Retry"), "# Retry", "software-systems/locker-adr-1.md"))
+      case other => fail(s"Unexpected system hierarchy: $other")
 
   test("render declared component views before attached images on the same page"):
     val workspace = new SWorkspace("Parcels", "")

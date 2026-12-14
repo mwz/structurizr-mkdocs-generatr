@@ -12,6 +12,7 @@ workspace "Parcel locker network" "How a parcel reaches its recipient through a 
                 }
             }
             collection = softwareSystem "Parcel Collection" "Tracks each parcel from carrier registration to collection and issues its collection code." {
+                !adrs adrs/parcel-collection
                 properties {
                     "Owner" "Collection Services"
                 }
