@@ -389,7 +389,7 @@ and pull requests to `main`.
 ## Contributing
 
 Please feel free to contribute to this project by opening an issue or a pull
-request.
+request. See the [contributing guide](CONTRIBUTING.md) for details.
 
 If you have any questions, please open a new discussion.
 
