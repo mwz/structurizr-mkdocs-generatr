@@ -39,7 +39,7 @@ object Main extends IOCaseApp[CommandLineArgs]:
       workspace.getModel().getRelationships().asScala.toSet,
       workspace.getModel().getProperties().asScala.getOrElse("structurizr.groupSeparator", "/")
     )
-    images = Assets(config.assets)
+    images = Assets(config.assets, softwareSystems.adrs.flatMap(_.images))
     diagrams = Diagrams(workspace, config)
     postProcess = PostProcess(config.path)
     _ <- exec(docs, softwareSystems, images, diagrams, MkDocs(config.path, Clock[IO]), postProcess)
@@ -65,7 +65,9 @@ object Main extends IOCaseApp[CommandLineArgs]:
           s"Warning: software system '$name' has the same name as a group and is omitted from the navigation."
         )
       }
-    warnNameClashes >>
+    val warnAdrs: IO[Unit] = Stream.emits(softwareSystems.adrs.flatMap(_.warnings)).evalMap(IO.println).compile.drain
+    warnNameClashes >> warnAdrs >>
+      MkDocs.checkFilenames(sections) >>
       (mkDocs.writeSectionHierarchy(sections) &> mkDocs.writeMkDocsConfig(sections)) >>
       // post-process the written config (e.g. copy extra_css files)
       postProcess.run() >>

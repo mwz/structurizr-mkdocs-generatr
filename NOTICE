@@ -20,4 +20,6 @@ distributes that code under the Mozilla Public License 2.0. The corresponding
 source is available at
 https://github.com/plantuml/plantuml/tree/v1.2026.10/src/main/java/org/openpdf
 
-The Eclipse and Mozilla licence texts are included in META-INF/licenses.
+The generator uses flexmark-java to locate links and images in Markdown.
+Its BSD 2-Clause licence is included alongside the Eclipse and Mozilla
+licence texts in META-INF/licenses.

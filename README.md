@@ -25,6 +25,7 @@ yet. Here's a list of features that are currently supported:
 - project-level docs
   ([reference](https://docs.structurizr.com/dsl/language#docs))
 - systems overview page
+- software system [architecture decision records (ADRs)](#software-system-adrs)
 - system context views
   ([reference](https://docs.structurizr.com/dsl/language#systemcontext-view))
 - system container views
@@ -48,7 +49,7 @@ yet. Here's a list of features that are currently supported:
 Missing features:
 
 - system and container docs
-- workspace, system and container adrs
+- workspace and container ADRs
   ([reference](https://docs.structurizr.com/dsl/language#adrs))
 - support for other scripting languages (Kotlin, Ruby, JavaScript)
 
@@ -129,7 +130,7 @@ Missing features:
 ### Embed a diagram in a workspace guide/docs
 
 In a Markdown guide loaded by `!docs`, put the view key after `embed:` in an
-image reference. The [parcel locker landscape view](example/workspace.dsl#L76)
+image reference. The [parcel locker landscape view](example/workspace.dsl#L77)
 has the key `LockerNetwork`.
 
 ```markdown
@@ -138,6 +139,47 @@ has the key `LockerNetwork`.
 
 The generator turns this reference into SVG and PNG tabs, as in the
 [delivery guide](example/workspace-docs/01-from-deposit-to-collection.md).
+
+### Software system ADRs
+
+Add [`!adrs`](https://docs.structurizr.com/dsl/adrs) inside a software system.
+The path is relative to the DSL file.
+
+```dsl
+collection = softwareSystem "Parcel Collection" {
+    !adrs adrs/parcel-collection
+}
+```
+
+In the [parcel locker example](example/adrs/parcel-collection), open **Parcel
+Collection → ADRs → Overview** to see each decision's ID, title, status and
+date. Follow a title to read the decision or a **Superseded by** link to see
+what replaced it. Systems without Markdown decisions have no ADRs group.
+
+Structurizr uses `adrtools` by default. For MADR or Log4brains, add `madr` or
+`log4brains` after the directory name. The overview uses Structurizr's metadata.
+If you omit a date, the importer may supply the import date or the file's
+modification date. The generator skips AsciiDoc decisions with a warning.
+
+Link to other decisions in the same directory by filename. You can also
+[embed diagrams](#embed-a-diagram-in-a-workspace-guidedocs) in decisions.
+
+For local images, use an inline Markdown image with a plain path relative to
+the ADR directory.
+
+```markdown
+![Missing collection code](figures/missing-collection-code.svg)
+```
+
+Structurizr can skip images referenced only with a leading `./`, an optional
+title, a URL-encoded path, a query, a fragment or a reference definition.
+If Structurizr skips an image, the generator warns with the system, ADR ID
+and path and leaves the reference unchanged. A missing image can break the
+MkDocs build.
+
+The generator writes referenced images imported by Structurizr to
+`img/adrs/<system>/` under the documentation directory, preserving their
+subdirectories. Keep that path free in your static assets.
 
 ### Snapshots
 

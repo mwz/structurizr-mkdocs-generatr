@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="deposit-title deposit-desc">
+  <title id="deposit-title">How a collection code goes missing</title>
+  <desc id="deposit-desc">The API saves the receipt for deposit D-1042, then stops before contacting the SMS Provider. On retry it returns the existing receipt and the recipient still has no code.</desc>
+  <rect width="760" height="230" rx="12" fill="#fff9ef"/>
+  <g fill="none" stroke="#705669" stroke-width="2.5">
+    <path d="M170 58h164m-9-8 9 8-9 8"/>
+    <path d="M426 58h164" stroke-dasharray="6 6"/>
+  </g>
+  <circle cx="132" cy="58" r="34" fill="#a6dfbf"/>
+  <g stroke="#24583f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M118 40h28v36l-7-4-7 4-7-4-7 4z" fill="#fff"/>
+    <path d="m125 56 5 5 9-10" fill="none"/>
+  </g>
+  <path d="M366 24h28l20 20v28l-20 20h-28l-20-20V44z" fill="#b13f23"/>
+  <path d="m369 47 22 22m0-22-22 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="628" cy="58" r="34" fill="#ede3f2"/>
+  <g fill="none" stroke="#705669" stroke-width="2.5">
+    <rect x="609" y="45" width="38" height="26" rx="3"/>
+    <path d="m610 47 18 13 18-13"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#322338">
+    <g font-size="19" font-weight="bold">
+      <text x="132" y="120">Receipt saved</text>
+      <text x="380" y="120" fill="#a3341c">API stops</text>
+      <text x="628" y="120">Text never sent</text>
+    </g>
+    <g font-size="16" fill="#554652">
+      <text x="132" y="145">Deposit D-1042</text>
+      <text x="380" y="145">Before submitting the text</text>
+      <text x="628" y="145">Recipient has no code</text>
+    </g>
+    <rect x="22" y="168" width="716" height="44" rx="8" fill="#ffe5a0"/>
+    <text x="380" y="196" font-size="17">On retry, the API finds D-1042 and returns the original receipt.</text>
+  </g>
+</svg>
