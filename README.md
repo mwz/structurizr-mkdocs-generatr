@@ -400,18 +400,18 @@ root and the example directory.
 To run the tests and generate a coverage report, run:
 
 ```bash
-sbt clean coverage test coverageReport
+sbt "clean; coverage; test; coverageReport; coverageOff"
 ```
 
-Open `target/scoverage-report/index.html` to view the report locally. GitHub
-Actions uploads the XML report to
+Open `target/out/jvm/u/structurizr-mkdocs-generatr/classes/scoverage-report/index.html`
+to view the report locally. GitHub Actions uploads the XML report to
 [Codecov](https://app.codecov.io/gh/mwz/structurizr-mkdocs-generatr) for pushes
 and pull requests to `main`.
 
 ## Contributing
 
 Please feel free to contribute to this project by opening an issue or a pull
-request.
+request. See the [contributing guide](CONTRIBUTING.md) for details.
 
 If you have any questions, please open a new discussion.
 
