@@ -28,7 +28,6 @@ import io.circe.yaml.v12.Printer
 import io.circe.yaml.v12.parser
 
 import java.time.ZoneId
-import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 sealed trait SectionHierarchy
@@ -39,6 +38,10 @@ trait MkDocs:
   def writeSections(sections: Stream[IO, Section]): IO[Unit]
   def writeSectionHierarchy(sectionHierarchy: Stream[IO, SectionHierarchy]): IO[Unit]
   def writeMkDocsConfig(sections: Stream[IO, SectionHierarchy]): IO[Unit]
+
+  /** Publish a complete site. Custom writers retain their existing additive behaviour. */
+  private[mkdocs] def publishSite(sections: Seq[SectionHierarchy])(finishSite: IO[Unit]): IO[Unit] =
+    writeSectionHierarchy(Stream.emits(sections)) *> finishSite
 
 object MkDocs:
   val printer = Printer.builder.withPreserveOrder(true).build()
@@ -52,79 +55,48 @@ object MkDocs:
       case s: Section =>
         s.title.fold(s.filename.asJson)(title => JsonObject(title -> s.filename.asJson).asJson)
 
-  def apply(conf: PathConfig, clock: Clock[IO]) = new MkDocs:
-    def flatten(sections: Stream[IO, SectionHierarchy]): Stream[IO, Section] =
-      sections.flatMap {
-        case SectionGroup(_, sections) =>
-          Stream.emits(sections).covary[IO].through(flatten)
-        case s: Section =>
-          Stream.emit(s)
-      }
+  private def flatten(section: SectionHierarchy): List[Section] = section match
+    case SectionGroup(_, children) => children.toList.flatMap(flatten)
+    case page: Section             => List(page)
+
+  def apply(conf: PathConfig, clock: Clock[IO]): MkDocs = new MkDocs:
+    private val root = conf.docsPath.fs2Path
 
     def writeSectionHierarchy(sectionHierarchy: Stream[IO, SectionHierarchy]): IO[Unit] =
-      writeSections(flatten(sectionHierarchy))
+      writeSections(sectionHierarchy.flatMap(section => Stream.emits(flatten(section))))
+
+    private def footer: IO[String] =
+      clock.realTimeInstant.map { instant =>
+        val time = formatter.format(instant.atZone(ZoneId.of("UTC")))
+        s"""\n
+           |<div style="font-size: small; font-style: italic;">
+           |$time
+           |</div>""".stripMargin
+      }
+
+    private def render(section: Section, suffix: String): RenderedPage =
+      RenderedPage(FS2Path(section.filename), section.title, section.md + suffix)
 
     def writeSections(sections: Stream[IO, Section]): IO[Unit] =
-      val generatedAt: IO[ZonedDateTime] = clock.realTimeInstant.map(_.atZone(ZoneId.of("UTC")))
-      Files[IO].exists(conf.docsPath.fs2Path).ifM(IO.unit, Files[IO].createDirectory(conf.docsPath.fs2Path)) >>
-        sections
-          .evalTap(section => IO.println(s"Processing ${section.title.getOrElse("")} - ${section.filename}"))
-          .evalTap { s =>
-            val filename = conf.docsPath.fs2Path / FS2Path(s.filename)
-            IO.fromOption(filename.parent)(new RuntimeException(s"Path doesn't have a parent directory: $filename"))
-              .flatMap { parent =>
-                Files[IO]
-                  .exists(parent)
-                  .ifM(IO.unit, Files[IO].createDirectories(parent))
-              }
-          }
-          .flatMap { section =>
-            val filePath = conf.docsPath.fs2Path / FS2Path(section.filename)
-            val footer = generatedAt.map { time =>
-              s"""\n
-              |<div style="font-size: small; font-style: italic;">
-              |${formatter.format(time)}
-              |</div>""".stripMargin
-            }
-            val content = footer.map(s => section.md + s)
+      Files[IO].createDirectories(root) *> footer.flatMap { suffix =>
+        sections.evalMap(section => render(section, suffix).write(root)).compile.drain
+      }
 
-            Stream
-              .eval(content)
-              .through(Files[IO].writeUtf8(filePath, Flags.Write))
-          }
-          .compile
-          .drain
+    override private[mkdocs] def publishSite(sections: Seq[SectionHierarchy])(finishSite: IO[Unit]): IO[Unit] =
+      footer.flatMap { suffix =>
+        val pages = sections.toList.flatMap(flatten).map(render(_, suffix))
+        MarkdownPublication.publish(root, pages)(finishSite)
+      }
 
     // Write the mkdocs config file.
     // TODO: use a default minimal config if no template is provided
     // TODO: add inline-select-svg plugin
     def writeMkDocsConfig(sections: Stream[IO, SectionHierarchy]): IO[Unit] =
-      val sectionsJson: IO[Json] =
-        sections.compile.toList
-          .map(_.asJson)
-
-      def template(path: FS2Path) =
-        Files[IO]
-          .readAll(path / "mkdocs.tmpl.yml")
-          .through(fs2.text.utf8.decode)
-          .compile
-          .string
-
-      // populate the nav section
       for
-        sectionsJson <- sectionsJson
-        json         <-
-          template(conf.basePath.fs2Path)
-            .flatMap(s => IO.fromEither(parser.parse(s)))
-            .flatTap(s => IO.println(s))
-            .map(json =>
-              json.hcursor
-                .withFocus(_.mapObject(_.add("docs_dir", conf.basePath.relativize(conf.docsPath).toString.asJson)))
-                .withFocus(_.mapObject(_.add("nav", Json.fromValues(sectionsJson.asArray.getOrElse(Vector.empty)))))
-                .top
-                .getOrElse(json)
-            )
-            .flatTap(s => IO.println(s))
+        nav      <- sections.compile.toList
+        contents <- Files[IO].readUtf8(conf.basePath.fs2Path / "mkdocs.tmpl.yml").compile.string
+        template <- IO.fromEither(parser.parse(contents))
+        json = template.mapObject(_.add("docs_dir", conf.relativeDocsPath.toString.asJson).add("nav", nav.asJson))
         _ <- Stream(printer.pretty(json))
           .through(Files[IO].writeUtf8(conf.basePath.fs2Path / "mkdocs.yml", Flags.Write))
           .compile

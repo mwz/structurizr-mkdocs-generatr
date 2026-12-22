@@ -19,9 +19,9 @@ package io.github.mwz.structurizr.mkdocs
 import caseapp.*
 import caseapp.catseffect.*
 import cats.effect.*
+import cats.syntax.foldable.*
 import fs2.Stream
 
-import java.nio.file.Path
 import scala.jdk.CollectionConverters.*
 
 import cli.CommandLineArgs
@@ -53,22 +53,20 @@ object Main extends IOCaseApp[CommandLineArgs]:
       mkDocs: MkDocs,
       postProcess: PostProcess
   ): IO[Unit] =
-    val sections: Stream[IO, SectionHierarchy] =
-      Stream.emits(docs.sections()) ++
-        Stream.emit(softwareSystems.summarySection()) ++
-        Stream.emit(softwareSystems.sectionHierarchy())
+    val sections: Seq[SectionHierarchy] =
+      docs.sections() ++ Seq(softwareSystems.summarySection(), softwareSystems.sectionHierarchy())
     // Warn when a software system is dropped because its name clashes
     // with a group of the same name at the same level.
     val warnNameClashes: IO[Unit] =
-      softwareSystems.nameClashes().toList.sorted.foldLeft(IO.unit) { (log, name) =>
-        log >> IO.println(
+      softwareSystems.nameClashes().toList.sorted.traverse_ { name =>
+        IO.println(
           s"Warning: software system '$name' has the same name as a group and is omitted from the navigation."
         )
       }
-    warnNameClashes >>
-      (mkDocs.writeSectionHierarchy(sections) &> mkDocs.writeMkDocsConfig(sections)) >>
+    val finishSite = mkDocs.writeMkDocsConfig(Stream.emits(sections)) >>
       // post-process the written config (e.g. copy extra_css files)
       postProcess.run() >>
       images.copy() >>
       // export diagrams at the end as this mutates the elements' url property
       diagrams.exportAll()
+    warnNameClashes >> mkDocs.publishSite(sections)(finishSite)

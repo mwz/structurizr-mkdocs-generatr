@@ -220,6 +220,28 @@ hover to the visible shapes and label. The example stylesheet excludes the
 transparent `.link-hit` elements when highlighting a relationship. The example
 uses ELK for its [container view](example/workspace.dsl).
 
+### Generated Markdown pages
+
+When you rename or remove a workspace section, the generator removes its old
+Markdown page after the next successful run, provided you haven't edited it.
+This stops MkDocs from publishing pages that have disappeared from the navigation.
+
+For example, suppose `!docs guides` imports `00-home.md` and `01-setup.md`.
+The first file becomes the home page. The generator puts the other guides in
+the `docs/` subdirectory of `docs_dir`. With the default settings, renaming
+`guides/01-setup.md` to `guides/01-install.md` creates `docs/docs/01-install.md`
+and removes the unchanged `docs/docs/01-setup.md`.
+
+The generator records each page's path and checksum in
+`.generatr-pages/files.json` inside `docs_dir`. Keep this file between runs.
+Cleanup leaves hand-written pages and edited copies of obsolete pages alone.
+The first run creates the record, so it can't remove pages that were already
+obsolete.
+
+Keep source files outside `docs_dir` and make your edits there. The generator
+rewrites current pages on every run. Using a generated page as a workspace
+input, even through a symbolic link, won't protect it from replacement or removal.
+
 ### Diagram exports
 
 The generator reuses a view's cached SVG and PNG when the PlantUML definition

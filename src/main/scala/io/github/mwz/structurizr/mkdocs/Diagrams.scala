@@ -21,19 +21,11 @@ import cats.effect.kernel.Resource
 import cats.syntax.all.*
 import com.structurizr.Workspace as SWorkspace
 import com.structurizr.`export`.Diagram
-import fs2.Chunk
 import fs2.Stream
-import fs2.hashing.HashAlgorithm.SHA256
-import fs2.hashing.Hashing
-import fs2.io.file.CopyFlag.AtomicMove
 import fs2.io.file.CopyFlag.ReplaceExisting
 import fs2.io.file.CopyFlags
 import fs2.io.file.Files
 import fs2.io.file.Path as FS2Path
-import io.circe.Json
-import io.circe.JsonObject
-import io.circe.parser.parse
-import io.circe.syntax.*
 import net.atmp.CucaDiagram
 import net.sourceforge.plantuml.FileFormat
 import net.sourceforge.plantuml.FileFormatOption
@@ -45,8 +37,6 @@ import net.sourceforge.plantuml.version.Version
 
 import java.io.FileOutputStream
 import java.io.IOException
-import java.nio.charset.StandardCharsets.UTF_8
-import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.NoSuchFileException
 import scala.jdk.CollectionConverters.*
 
@@ -58,6 +48,8 @@ trait Diagrams:
   def exportAll(): IO[Unit]
 
 object Diagrams:
+  import GeneratedFileState.{checksum, fileMatches, fingerprint, replace, writeRecord}
+
   def apply(workspace: SWorkspace, conf: Config): Diagrams = new Diagrams:
     def exportAll(): IO[Unit] =
       val dir: FS2Path = conf.assets.destination.fs2Path
@@ -77,7 +69,7 @@ object Diagrams:
         paths                                         <- locations
         state: Option[(FS2Path, Map[String, String])] <- paths.traverse { case (parent, name) =>
           val path = parent / s".$name.generatr-state.json"
-          readState(path).tupleLeft(path)
+          GeneratedFileState.read(path, "diagram").tupleLeft(path)
         }
         cacheDirectory: Option[FS2Path] = paths.map { case (parent, name) => parent / s".$name.generatr-cache" }
         cache: Option[Cache] <- cacheDirectory.traverse(openCache)
@@ -91,7 +83,10 @@ object Diagrams:
             _ <- prepared.traverse_(_.checkDestination)
             publish: IO[Unit] = prepared.traverse_(_.publish)
             _ <- state.fold(publish) { case (path, previous) =>
-              publishWithState(path, conf.assets, previous, prepared.flatMap(_.files).toMap)(publish)
+              val current = prepared.flatMap(_.files).toMap
+              GeneratedFileState.update(path, previous, current)(
+                publish *> removeObsolete(conf.assets, previous, current.keySet)
+              )
             }
           yield ()
         }
@@ -164,45 +159,6 @@ object Diagrams:
     yield result
 
   private val imageFilename = raw"[^/\\:\p{Cntrl}]+\.(?:svg|png)".r
-  private val sha256 = "[0-9a-f]{64}".r
-
-  private def readState(path: FS2Path): IO[Map[String, String]] =
-    Files[IO]
-      .readUtf8(path)
-      .compile
-      .string
-      .flatMap { contents =>
-        val decoded = for
-          state <- parse(contents)
-          cursor = state.hcursor
-          version <- cursor.get[Int]("version")
-          _       <- Either.cond(version == 1, (), new IOException(s"Unsupported diagram state version $version."))
-          files   <- cursor.get[Map[String, String]]("files")
-          _       <- Either.cond(
-            files.valuesIterator.forall(sha256.matches),
-            (),
-            new IOException("Invalid SHA-256 checksum.")
-          )
-        yield files
-        IO.fromEither(
-          decoded.leftMap(error => new IOException(s"Invalid diagram state file $path (${error.getMessage})", error))
-        )
-      }
-      .recover { case _: NoSuchFileException => Map.empty }
-
-  private def publishWithState(
-      path: FS2Path,
-      assets: AssetsPathConfig,
-      previous: Map[String, String],
-      published: Map[String, String]
-  )(publish: IO[Unit]): IO[Unit] =
-    if previous == published then publish
-    else
-      val current = JsonObject.fromIterable(published.toList.sortBy(_._1).map { case (name, hash) =>
-        name -> hash.asJson
-      })
-      val state = Json.obj("version" -> 1.asJson, "files" -> current.asJson)
-      writeRecord(path, state.spaces2 + "\n")(publish *> removeObsolete(assets, previous, published.keySet))
 
   private def removeObsolete(
       assets: AssetsPathConfig,
@@ -333,25 +289,3 @@ object Diagrams:
       (Files[IO].createDirectories(directory) *> writeImages).recoverWith { case error: IOException =>
         IO.println(s"Could not save the diagram cache in $directory (${error.getMessage}).")
       }
-
-  private def writeRecord(path: FS2Path, contents: String)(publish: IO[Unit]): IO[Unit] =
-    Files[IO].tempFile(path.parent, ".generatr-", ".tmp", None).use { staged =>
-      Stream.emit(contents).through(Files[IO].writeUtf8(staged)).compile.drain *> publish *> replace(staged, path)
-    }
-
-  private def fingerprint(value: String): String =
-    Hashing.hashChunk(SHA256, Chunk.array(value.getBytes(UTF_8))).toString
-
-  private def checksum(path: FS2Path): IO[String] =
-    Files[IO].readAll(path).through(Hashing[IO].hash(SHA256)).compile.lastOrError.map(_.toString)
-
-  private def fileMatches(path: FS2Path, expected: String): IO[Boolean] =
-    Files[IO]
-      .isRegularFile(path, false)
-      .ifM(checksum(path).map(_ == expected), IO.pure(false))
-      .recover { case _: NoSuchFileException => false }
-
-  private def replace(from: FS2Path, to: FS2Path): IO[Unit] =
-    Files[IO].move(from, to, CopyFlags(AtomicMove, ReplaceExisting)).recoverWith {
-      case _: AtomicMoveNotSupportedException => Files[IO].move(from, to, CopyFlags(ReplaceExisting))
-    }
